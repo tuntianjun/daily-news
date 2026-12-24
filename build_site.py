@@ -717,12 +717,14 @@ def build(root, out):
 
     # ---- 归档页与索引 ----
     entries_desc = sorted(entries, key=lambda e: e["date"], reverse=True)
-    write_text(os.path.join(out, "archive.html"), archive_html(entries_desc, now))
+    # 归档页时间取各期 archived_at 的最大值（而非当前时钟），保证同输入重复构建字节一致
+    archive_stamp = max((e.get("archived_at") or e.get("generated_at") or "") for e in entries_desc) or now
+    write_text(os.path.join(out, "archive.html"), archive_html(entries_desc, archive_stamp))
     manifest = {
         "schema": 1,
         "site": "每日要闻",
         "title": "每日要闻 · 往期归档",
-        "generated_at": now,
+        "generated_at": archive_stamp,
         "latest": entries_desc[0]["date"],
         "count": len(entries_desc),
         "dates": [e["date"] for e in entries_desc],
