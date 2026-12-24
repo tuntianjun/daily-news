@@ -37,8 +37,9 @@ def read(path):
 def check_files(site):
     for rel in REQUIRED_SITE_FILES:
         p = os.path.join(site, rel)
-        add(os.path.isfile(p) and os.path.getsize(p) > 0, f"必备文件 {rel}",
-            "" if os.path.isfile(p) else "缺失或为空")
+        # .nojekyll 按约定为 0 字节文件，只要求存在
+        ok = os.path.isfile(p) and (rel == ".nojekyll" or os.path.getsize(p) > 0)
+        add(ok, f"必备文件 {rel}", "" if ok else "缺失或为空")
 
 
 def check_syntax(project):
@@ -186,7 +187,8 @@ def check_workflow(project):
     try:
         import yaml  # type: ignore
         data = yaml.safe_load(text)
-        ok = isinstance(data, dict) and "jobs" in data and "on" in data
+        # YAML 1.1 会把键 on 解析为布尔 True
+        ok = isinstance(data, dict) and "jobs" in data and ("on" in data or True in data)
         add(ok, "工作流 YAML 可解析", "yaml.safe_load 成功" if ok else "结构异常")
         perms = data.get("permissions") or {}
         add(perms.get("pages") == "write" and perms.get("id-token") == "write",
