@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>往期归档 · 每日要闻</title>
+<meta name="description" content="《每日要闻》往期归档：按日期留存每日要闻与抓取数据快照，支持按月份、具体日期与关键词筛选查看历史期，历史记录不覆盖。">
+<meta name="theme-color" content="#16212b">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="arch">
+<div class="sbar" role="region" aria-label="站点导航">
+  <div class="sbar-in">
+    <a class="sbar-brand" href="index.html"><span class="sbar-mark" aria-hidden="true">闻</span><span>每日要闻</span><em>往期归档</em></a>
+    <nav class="sbar-links" aria-label="站点链接"><a href="index.html">最新一期</a><a class="cur" href="archive.html" aria-current="page">往期归档</a><a href="assets/archive.json">数据索引</a></nav>
+  </div>
+</div>
+<main class="a-main" id="top">
+  <section class="a-hero">
+    <p class="a-kicker">每日要闻 · 静态存档</p>
+    <h1>往期归档</h1>
+    <p class="a-lead">按日期留存每日内容与抓取数据快照：每期一个独立页面，并附稿件 JSON、原始抓取快照与 Markdown 全文；新一期不会覆盖历史期，同一日期内容修订时旧版也会保留在 history 目录。可按月份、具体日期或关键词筛选查看。</p>
+    <dl class="a-stats">
+      <div class="a-stat"><dt>收录期数</dt><dd>1<small>期</small></dd></div>
+      <div class="a-stat"><dt>日期范围</dt><dd class="sm">2026-12-24</dd></div>
+      <div class="a-stat"><dt>要闻条目</dt><dd>25<small>条</small></dd></div>
+      <div class="a-stat"><dt>术语释义</dt><dd>16<small>条</small></dd></div>
+      <div class="a-stat"><dt>抓取快照</dt><dd>1<small>份</small></dd></div>
+    </dl>
+  </section>
+
+  <section class="a-filters" aria-label="按日期筛选历史记录">
+    <form class="a-filter-form" id="arch-form" role="search" aria-label="按日期或关键词筛选历史期">
+      <div class="a-field">
+        <label for="f-month">月份</label>
+        <select id="f-month"><option value="">全部月份</option><option value="2026-12">2026 年 12 月（1 期）</option></select>
+      </div>
+      <div class="a-field">
+        <label for="f-date">具体日期</label>
+        <input type="date" id="f-date" min="2026-12-24" max="2026-12-24" list="arch-dates" autocomplete="off">
+        <datalist id="arch-dates"><option value="2026-12-24"></option></datalist>
+      </div>
+      <div class="a-field a-field-grow">
+        <label for="f-q">关键词</label>
+        <input type="search" id="f-q" placeholder="搜索标题、板块、期号、热搜或仓库名…" autocomplete="off">
+      </div>
+      <div class="a-field">
+        <label for="f-sort">排序</label>
+        <select id="f-sort"><option value="desc">最新在前</option><option value="asc">最早在前</option></select>
+      </div>
+      <button type="button" class="a-reset" id="f-reset">重置筛选</button>
+    </form>
+    <p class="a-result" id="arch-result" role="status" aria-live="polite">共 1 期（最新在前）</p>
+    <noscript><p class="a-noscript">当前浏览器未启用 JavaScript，筛选控件不可用；下方已按日期倒序列出全部 1 期，可直接点击查看。</p></noscript>
+  </section>
+
+  <ol class="arch-list" id="arch-list">
+<li class="arch-item" data-date="2026-12-24" data-month="2026-12" data-index="0" data-search="2026-12-24 2026 年 12 月 24 日 · 星期四 第 001 期 第001期 星期四 政治 习近平对全国老干部工作作出重要指示 权威发布 李强将出席澜沧江—湄公河合作第五次领导人会议 官方日程 王毅同欧盟外交与安全政策高级代表卡拉斯通电话 外交沟通 2026 年全国杰出专业技术人才和中华技能大奖表彰会在京举行 表彰 国务院批复河北等 9 省区市国家级自然保护区和国家级风景名胜区整合优化方案 国务院批复 经济 财政部印发指导意见，加快推进会计数智化 政策原文 常军红视频出席 2026 年第三次金砖国家财政和央行副手会议 财经简讯 财政部印发《三峡后续工作专项资金使用管理办法》 政策发布 财政部发行 2026 年记账式贴现（八十三期）、（八十四期）国债 债券发行 财政部公布 2026 年 11 月份全国彩票销售情况 数据发布 ai·开发 ai 辅助设计的帕金森干细胞新药 alc01 获 fda 临床试验许可 授权转载 · 厂商供稿 智能体接手测试用例编写，工程师回归实车测试 行业报道 · 智能体 物原科技发布 tensoraxiom：面向工业仿真的通用物理基础模型 观察 · 厂商发布 waic 香港大会聚焦 ai 下一程：科研、算力与产业落地 观察 · 行业活动 hacker news 今日：shellvetica 988 分居首，ai 编程“软件奇点”与 kimi 3.2 flash 受关注 观察 · 社区热度 人文社科 “万里同归”成果展亮相国博：近 400 件（套）流失文物集中亮相 权威媒体 · 文博考古 中国社会科学报：促进人工智能与考古学交叉融合 学术动态 福建师范大学发布“大千新文科大模型”，把证据链要求写进工具流程 教育 · 数字人文 扎实做好新时代基层工作 学习强国 · 理论与实践 中华优秀传统文化融入高校思政教育路径探索 学习强国 · 理论与实践 构建地域特色鲜明的“大思政课”育人共同体 学习强国 · 理论与实践 科技 11.34 亿人“在线”：互联网发展呈现新图景 数据发布 · 互联网与 ai 普及 国产 125b 生命科学模型多项评测超过 gpt-6.2 astra 前沿模型 百度百舸：面向物理 ai 规模化落地打造具身模型基础设施 产业动态 英伟达物理仿真引擎底层，塞进了一位中国「冠军」 产业 · 观察 这一年 世界这样读懂中国式现代化 山西爆炸化工厂曾求助当地警方培训 美高官被曝在海湖庄园爆发激烈冲突 新能源汽车出海 这些城市是隐性搭子 买彩票中了1800万 两个月被骗走227万 “结婚22年两儿子非亲生”最新进展 76岁男子与66岁女友分手后决定报复 中美吉隆坡经贸磋商联合安排延期 胡歌不焦虑的秘诀：长期主义 山西化工厂爆炸致5人失联1人轻伤 mlflow/mlflow pydantic/pydantic apache/kafka sveltejs/svelte golang/go dmlc/xgboost vllm-project/vllm n8n-io/n8n electron/electron">
+  <article class="arch-card">
+    <header class="arch-when">
+      <div class="arch-day" aria-hidden="true">24</div>
+      <div class="arch-ym"><b>2026-12</b><span>星期四</span></div>
+      <span class="arch-no">第 001 期</span>
+    </header>
+    <div class="arch-body">
+      <h2 class="arch-title"><a href="issues/2026-12-24.html">2026 年 12 月 24 日 · 第 001 期</a></h2>
+      <ul class="arch-heads"><li><span class="arch-cat cat-pol">政治</span><span class="arch-lead"><a href="issues/2026-12-24.html#pol">习近平对全国老干部工作作出重要指示</a></span></li><li><span class="arch-cat cat-eco">经济</span><span class="arch-lead"><a href="issues/2026-12-24.html#eco">财政部印发指导意见，加快推进会计数智化</a></span></li><li><span class="arch-cat cat-aidev">AI·开发</span><span class="arch-lead"><a href="issues/2026-12-24.html#aidev">AI 辅助设计的帕金森干细胞新药 ALC01 获 FDA 临床试验许可</a>；<a href="issues/2026-12-24.html#aidev">智能体接手测试用例编写，工程师回归实车测试</a></span></li><li><span class="arch-cat cat-hum">人文社科</span><span class="arch-lead"><a href="issues/2026-12-24.html#hum">“万里同归”成果展亮相国博：近 400 件（套）流失文物集中亮相</a></span></li><li><span class="arch-cat cat-sci">科技</span><span class="arch-lead"><a href="issues/2026-12-24.html#sci">11.34 亿人“在线”：互联网发展呈现新图景</a></span></li></ul>
+      <details class="arch-more"><summary>查看本期全部标题与数据（25 条要闻标题 · 热搜 10 · Trending 9）</summary><div class="arch-all"><div><h3>政治 · 5 条</h3><ul><li><span class="k">权威发布</span>习近平对全国老干部工作作出重要指示</li><li><span class="k">官方日程</span>李强将出席澜沧江—湄公河合作第五次领导人会议</li><li><span class="k">外交沟通</span>王毅同欧盟外交与安全政策高级代表卡拉斯通电话</li><li><span class="k">表彰</span>2026 年全国杰出专业技术人才和中华技能大奖表彰会在京举行</li><li><span class="k">国务院批复</span>国务院批复河北等 9 省区市国家级自然保护区和国家级风景名胜区整合优化方案</li></ul></div><div><h3>经济 · 5 条</h3><ul><li><span class="k">政策原文</span>财政部印发指导意见，加快推进会计数智化</li><li><span class="k">财经简讯</span>常军红视频出席 2026 年第三次金砖国家财政和央行副手会议</li><li><span class="k">政策发布</span>财政部印发《三峡后续工作专项资金使用管理办法》</li><li><span class="k">债券发行</span>财政部发行 2026 年记账式贴现（八十三期）、（八十四期）国债</li><li><span class="k">数据发布</span>财政部公布 2026 年 11 月份全国彩票销售情况</li></ul></div><div><h3>AI·开发 · 5 条</h3><ul><li><span class="k">授权转载 · 厂商供稿</span>AI 辅助设计的帕金森干细胞新药 ALC01 获 FDA 临床试验许可</li><li><span class="k">行业报道 · 智能体</span>智能体接手测试用例编写，工程师回归实车测试</li><li><span class="k">观察 · 厂商发布</span>物原科技发布 TensorAxiom：面向工业仿真的通用物理基础模型</li><li><span class="k">观察 · 行业活动</span>WAIC 香港大会聚焦 AI 下一程：科研、算力与产业落地</li><li><span class="k">观察 · 社区热度</span>Hacker News 今日：Shellvetica 988 分居首，AI 编程“软件奇点”与 Kimi 3.2 Flash 受关注</li></ul></div><div><h3>人文社科 · 6 条</h3><ul><li><span class="k">权威媒体 · 文博考古</span>“万里同归”成果展亮相国博：近 400 件（套）流失文物集中亮相</li><li><span class="k">学术动态</span>中国社会科学报：促进人工智能与考古学交叉融合</li><li><span class="k">教育 · 数字人文</span>福建师范大学发布“大千新文科大模型”，把证据链要求写进工具流程</li><li><span class="k">学习强国 · 理论与实践</span>扎实做好新时代基层工作</li><li><span class="k">学习强国 · 理论与实践</span>中华优秀传统文化融入高校思政教育路径探索</li><li><span class="k">学习强国 · 理论与实践</span>构建地域特色鲜明的“大思政课”育人共同体</li></ul></div><div><h3>科技 · 4 条</h3><ul><li><span class="k">数据发布 · 互联网与 AI 普及</span>11.34 亿人“在线”：互联网发展呈现新图景</li><li><span class="k">前沿模型</span>国产 125B 生命科学模型多项评测超过 GPT-6.2 Astra</li><li><span class="k">产业动态</span>百度百舸：面向物理 AI 规模化落地打造具身模型基础设施</li><li><span class="k">产业 · 观察</span>英伟达物理仿真引擎底层，塞进了一位中国「冠军」</li></ul></div><div><h3>热搜 · 10 条</h3><ol><li>这一年 世界这样读懂中国式现代化</li><li>山西爆炸化工厂曾求助当地警方培训</li><li>美高官被曝在海湖庄园爆发激烈冲突</li><li>新能源汽车出海 这些城市是隐性搭子</li><li>买彩票中了1800万 两个月被骗走227万</li><li>“结婚22年两儿子非亲生”最新进展</li><li>76岁男子与66岁女友分手后决定报复</li><li>中美吉隆坡经贸磋商联合安排延期</li><li>胡歌不焦虑的秘诀：长期主义</li><li>山西化工厂爆炸致5人失联1人轻伤</li></ol></div><div><h3>GitHub Trending · 9 仓</h3><ol><li>mlflow/mlflow（+14 · 总星 29,656 · Python）</li><li>pydantic/pydantic（+34 · 总星 30,249 · Python）</li><li>apache/kafka（+17 · 总星 34,482 · Java）</li><li>sveltejs/svelte（+24 · 总星 90,268 · JavaScript）</li><li>golang/go（+45 · 总星 138,435 · Go）</li><li>dmlc/xgboost（+5 · 总星 29,197 · C++）</li><li>vllm-project/vllm（+55 · 总星 99,461 · Python）</li><li>n8n-io/n8n（+139 · 总星 215,218 · TypeScript）</li><li>electron/electron（+17 · 总星 124,556 · C++）</li></ol></div><div><h3>抓取快照</h3><ul><li>抓取时间：2026-12-24 12:56:04</li><li>热搜 10 · Trending 9（页面直抓）· 政府网 10 · 财政部 10 · Hacker News 6 · RSS 8</li><li>抓取缺口：rss[机器之心]: ParseError: not well-formed (invalid token): line 7, column 82；rss[科技日报]: HTTPError: 404 Client Error: Not Found for url: https://www.stdaily.com/web/rss.xml；rss[光明日报]: HTTPError: 404 Client Error: Not Found for url: https://news.gmw.cn/rss.xml</li></ul></div></div></details>
+      <p class="arch-meta">卡片 6 · 简讯 8 · 观察 11 · 术语 16 · 热搜 10 · Trending 9 · 来源 11 · 抓取快照 2026-12-24 12:56:04</p>
+      <div class="arch-actions"><a class="a-btn a-btn-primary" href="issues/2026-12-24.html">阅读本期</a><a class="a-btn" href="data/2026-12-24/issue.json">稿件 JSON</a><a class="a-btn" href="data/2026-12-24/raw.json">抓取快照 JSON</a><a class="a-btn" href="md/2026-12-24.md">Markdown</a></div>
+    </div>
+  </article>
+</li>
+  </ol>
+
+  <div class="arch-empty" id="arch-empty" hidden>
+    <b>没有符合条件的期数</b>
+    <p>请调整月份、日期或关键词；也可以重置筛选查看全部 1 期。</p>
+    <button type="button" class="a-reset" id="f-reset2">重置筛选</button>
+  </div>
+</main>
+
+<footer class="a-foot">
+  <span>每日要闻 · 往期归档 · 共 1 期 · 更新于 2026-12-24 16:41</span>
+  <nav aria-label="页脚链接">
+    <a href="index.html">最新一期</a>
+    <a href="assets/archive.json">归档数据索引（JSON）</a>
+    <a href="#top">回到顶部</a>
+  </nav>
+</footer>
+<script src="assets/archive.js"></script>
+</body>
+</html>

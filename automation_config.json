@@ -1,0 +1,54 @@
+{
+  "name": "每日要闻 · 每日 07:00 自动更新",
+  "timezone": "Asia/Shanghai",
+  "schedule": {
+    "scheduleType": "recurring",
+    "rrule": "FREQ=DAILY;BYHOUR=7;BYMINUTE=0"
+  },
+  "python": "D:/miniconda/python.exe",
+  "workdir": ".",
+  "build_script": "build_auto.py",
+  "fetch_script": "fetch_daily.py",
+  "content_file": "content/issue_{date}.json",
+  "raw_file": "data/raw_{date}.json",
+  "outputs_pattern": [
+    "日推送_{date}_初稿.html",
+    "日推送_{date}_初稿.md"
+  ],
+  "backup_dir": ".workbuddy/automation_backups",
+  "status_log": ".workbuddy/automation_status.jsonl",
+  "timeout_sec": 420,
+  "fetch_timeout_sec": 240,
+  "retries": 1,
+  "retry_wait_sec": 30,
+  "min_bytes": {
+    "html": 20000,
+    "md": 4000
+  },
+  "checks": {
+    "sections": 6,
+    "toc_items": 6,
+    "hot_rows": 10,
+    "trend_items": 9,
+    "min_terms": 3,
+    "required_html": [
+      "id=\"term-pop\"",
+      "class=\"glossary-col\"",
+      "id=\"hot\"",
+      "class=\"hot-table stack-table\"",
+      "class=\"toc-col\""
+    ],
+    "forbidden": [
+      "AI 辅助整理",
+      "本期来源",
+      "本期共",
+      "全部条目附原文链接"
+    ]
+  },
+  "notify": {
+    "title": "每日要闻 · 定时更新",
+    "max_reason_chars": 300,
+    "headline_max_chars": 44,
+    "hot_top": 3
+  }
+}

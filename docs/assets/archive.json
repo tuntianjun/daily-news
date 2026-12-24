@@ -1,0 +1,301 @@
+{
+ "schema": 1,
+ "site": "每日要闻",
+ "title": "每日要闻 · 往期归档",
+ "generated_at": "2026-12-24 16:41",
+ "latest": "2026-12-24",
+ "count": 1,
+ "dates": [
+  "2026-12-24"
+ ],
+ "issues": [
+  {
+   "date": "2026-12-24",
+   "date_long": "2026 年 12 月 24 日 · 星期四",
+   "weekday": "星期四",
+   "issue_no": "第 001 期",
+   "month": "2026-12",
+   "year": "2026",
+   "url": "issues/2026-12-24.html",
+   "md": "md/2026-12-24.md",
+   "issue_json": "data/2026-12-24/issue.json",
+   "raw_json": "data/2026-12-24/raw.json",
+   "meta_json": "data/2026-12-24/meta.json",
+   "revision": 1,
+   "generated_at": "2026-12-24 12:56",
+   "archived_at": "2026-12-24 16:36",
+   "stats": {
+    "cards": 6,
+    "briefs": 8,
+    "obs": 11,
+    "pbc": 0,
+    "terms": 16,
+    "hot": 10,
+    "trending": 9,
+    "sources": 11,
+    "sections": 6
+   },
+   "sections": [
+    {
+     "key": "pol",
+     "name": "政治",
+     "leads": [
+      "习近平对全国老干部工作作出重要指示"
+     ],
+     "items": [
+      {
+       "kind": "权威发布",
+       "type": "card",
+       "title": "习近平对全国老干部工作作出重要指示"
+      },
+      {
+       "kind": "官方日程",
+       "type": "brief",
+       "title": "李强将出席澜沧江—湄公河合作第五次领导人会议"
+      },
+      {
+       "kind": "外交沟通",
+       "type": "brief",
+       "title": "王毅同欧盟外交与安全政策高级代表卡拉斯通电话"
+      },
+      {
+       "kind": "表彰",
+       "type": "mini",
+       "title": "2026 年全国杰出专业技术人才和中华技能大奖表彰会在京举行"
+      },
+      {
+       "kind": "国务院批复",
+       "type": "mini",
+       "title": "国务院批复河北等 9 省区市国家级自然保护区和国家级风景名胜区整合优化方案"
+      }
+     ]
+    },
+    {
+     "key": "eco",
+     "name": "经济",
+     "leads": [
+      "财政部印发指导意见，加快推进会计数智化"
+     ],
+     "items": [
+      {
+       "kind": "政策原文",
+       "type": "card",
+       "title": "财政部印发指导意见，加快推进会计数智化"
+      },
+      {
+       "kind": "财经简讯",
+       "type": "brief",
+       "title": "常军红视频出席 2026 年第三次金砖国家财政和央行副手会议"
+      },
+      {
+       "kind": "政策发布",
+       "type": "brief",
+       "title": "财政部印发《三峡后续工作专项资金使用管理办法》"
+      },
+      {
+       "kind": "债券发行",
+       "type": "mini",
+       "title": "财政部发行 2026 年记账式贴现（八十三期）、（八十四期）国债"
+      },
+      {
+       "kind": "数据发布",
+       "type": "mini",
+       "title": "财政部公布 2026 年 11 月份全国彩票销售情况"
+      }
+     ]
+    },
+    {
+     "key": "aidev",
+     "name": "AI·开发",
+     "leads": [
+      "AI 辅助设计的帕金森干细胞新药 ALC01 获 FDA 临床试验许可",
+      "智能体接手测试用例编写，工程师回归实车测试"
+     ],
+     "items": [
+      {
+       "kind": "授权转载 · 厂商供稿",
+       "type": "card",
+       "title": "AI 辅助设计的帕金森干细胞新药 ALC01 获 FDA 临床试验许可"
+      },
+      {
+       "kind": "行业报道 · 智能体",
+       "type": "card",
+       "title": "智能体接手测试用例编写，工程师回归实车测试"
+      },
+      {
+       "kind": "观察 · 厂商发布",
+       "type": "obs",
+       "title": "物原科技发布 TensorAxiom：面向工业仿真的通用物理基础模型"
+      },
+      {
+       "kind": "观察 · 行业活动",
+       "type": "obs",
+       "title": "WAIC 香港大会聚焦 AI 下一程：科研、算力与产业落地"
+      },
+      {
+       "kind": "观察 · 社区热度",
+       "type": "hn",
+       "title": "Hacker News 今日：Shellvetica 988 分居首，AI 编程“软件奇点”与 Kimi 3.2 Flash 受关注"
+      }
+     ]
+    },
+    {
+     "key": "hum",
+     "name": "人文社科",
+     "leads": [
+      "“万里同归”成果展亮相国博：近 400 件（套）流失文物集中亮相"
+     ],
+     "items": [
+      {
+       "kind": "权威媒体 · 文博考古",
+       "type": "card",
+       "title": "“万里同归”成果展亮相国博：近 400 件（套）流失文物集中亮相"
+      },
+      {
+       "kind": "学术动态",
+       "type": "brief",
+       "title": "中国社会科学报：促进人工智能与考古学交叉融合"
+      },
+      {
+       "kind": "教育 · 数字人文",
+       "type": "brief",
+       "title": "福建师范大学发布“大千新文科大模型”，把证据链要求写进工具流程"
+      },
+      {
+       "kind": "学习强国 · 理论与实践",
+       "type": "mini",
+       "title": "扎实做好新时代基层工作"
+      },
+      {
+       "kind": "学习强国 · 理论与实践",
+       "type": "mini",
+       "title": "中华优秀传统文化融入高校思政教育路径探索"
+      },
+      {
+       "kind": "学习强国 · 理论与实践",
+       "type": "mini",
+       "title": "构建地域特色鲜明的“大思政课”育人共同体"
+      }
+     ]
+    },
+    {
+     "key": "sci",
+     "name": "科技",
+     "leads": [
+      "11.34 亿人“在线”：互联网发展呈现新图景"
+     ],
+     "items": [
+      {
+       "kind": "数据发布 · 互联网与 AI 普及",
+       "type": "card",
+       "title": "11.34 亿人“在线”：互联网发展呈现新图景"
+      },
+      {
+       "kind": "前沿模型",
+       "type": "brief",
+       "title": "国产 125B 生命科学模型多项评测超过 GPT-6.2 Astra"
+      },
+      {
+       "kind": "产业动态",
+       "type": "brief",
+       "title": "百度百舸：面向物理 AI 规模化落地打造具身模型基础设施"
+      },
+      {
+       "kind": "产业 · 观察",
+       "type": "mini",
+       "title": "英伟达物理仿真引擎底层，塞进了一位中国「冠军」"
+      }
+     ]
+    }
+   ],
+   "hot": [
+    "这一年 世界这样读懂中国式现代化",
+    "山西爆炸化工厂曾求助当地警方培训",
+    "美高官被曝在海湖庄园爆发激烈冲突",
+    "新能源汽车出海 这些城市是隐性搭子",
+    "买彩票中了1800万 两个月被骗走227万",
+    "“结婚22年两儿子非亲生”最新进展",
+    "76岁男子与66岁女友分手后决定报复",
+    "中美吉隆坡经贸磋商联合安排延期",
+    "胡歌不焦虑的秘诀：长期主义",
+    "山西化工厂爆炸致5人失联1人轻伤"
+   ],
+   "trending": [
+    {
+     "repo": "mlflow/mlflow",
+     "delta": "+14",
+     "total": "29,656",
+     "lang": "Python"
+    },
+    {
+     "repo": "pydantic/pydantic",
+     "delta": "+34",
+     "total": "30,249",
+     "lang": "Python"
+    },
+    {
+     "repo": "apache/kafka",
+     "delta": "+17",
+     "total": "34,482",
+     "lang": "Java"
+    },
+    {
+     "repo": "sveltejs/svelte",
+     "delta": "+24",
+     "total": "90,268",
+     "lang": "JavaScript"
+    },
+    {
+     "repo": "golang/go",
+     "delta": "+45",
+     "total": "138,435",
+     "lang": "Go"
+    },
+    {
+     "repo": "dmlc/xgboost",
+     "delta": "+5",
+     "total": "29,197",
+     "lang": "C++"
+    },
+    {
+     "repo": "vllm-project/vllm",
+     "delta": "+55",
+     "total": "99,461",
+     "lang": "Python"
+    },
+    {
+     "repo": "n8n-io/n8n",
+     "delta": "+139",
+     "total": "215,218",
+     "lang": "TypeScript"
+    },
+    {
+     "repo": "electron/electron",
+     "delta": "+17",
+     "total": "124,556",
+     "lang": "C++"
+    }
+   ],
+   "raw": {
+    "fetched_at": "2026-12-24T12:56:04",
+    "hot": 10,
+    "trending": 9,
+    "trending_mode": "trending",
+    "trending_note": "",
+    "hn": 6,
+    "gov": 10,
+    "mof": 10,
+    "rss": 8,
+    "rss_feeds": [
+     "量子位"
+    ],
+    "errors": [
+     "rss[机器之心]: ParseError: not well-formed (invalid token): line 7, column 82",
+     "rss[科技日报]: HTTPError: 404 Client Error: Not Found for url: https://www.stdaily.com/web/rss.xml",
+     "rss[光明日报]: HTTPError: 404 Client Error: Not Found for url: https://news.gmw.cn/rss.xml"
+    ]
+   },
+   "history": []
+  }
+ ]
+}

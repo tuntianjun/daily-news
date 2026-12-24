@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 本地调试与探测
+_probe/
+*.log
+
+# WorkBuddy 运行时备份（体积大，不需要进版本库；.workbuddy/memory 可保留）
+.workbuddy/automation_backups/
+
+# 系统文件
+.DS_Store
+Thumbs.db

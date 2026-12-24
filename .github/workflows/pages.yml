@@ -1,0 +1,64 @@
+name: Deploy static site to GitHub Pages
+
+# 方案 B：由 GitHub Actions 重新生成 docs/ 并发布到 GitHub Pages。
+# 使用前置条件：仓库 Settings → Pages → Build and deployment → Source 选择 “GitHub Actions”。
+# 如果选择的是 “Deploy from a branch”（main /docs，方案 A），则不需要本工作流，
+# 可将本文件删除或仅在 Actions 页面手动触发，避免与分支部署互相覆盖。
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "docs/**"
+      - "content/**"
+      - "data/**"
+      - "site_src/**"
+      - "build_site.py"
+      - "build_auto.py"
+      - "build_daily.py"
+      - "data_sources.py"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild static site from archived content
+        run: python build_site.py --out docs
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
