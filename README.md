@@ -45,6 +45,8 @@ python -m http.server 8000 --directory docs
 
 > 直接双击 `docs/index.html`（file://）也能看正文，但浏览器可能限制归档页的地址栏参数同步；预览请用 `http.server`。
 
+> 当前仓库已部署：<https://tuntianjun.github.io/daily-news/>（方案 B，推送到 `main` 自动构建部署）。
+
 ## 发布到 GitHub Pages
 
 先把仓库推到 GitHub（默认分支 `main`；若是 `master` 也可，工作流已同时监听）：
