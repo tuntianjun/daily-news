@@ -2,13 +2,267 @@
  "schema": 1,
  "site": "每日要闻",
  "title": "每日要闻 · 往期归档",
- "generated_at": "2026-12-24 16:36",
- "latest": "2026-12-24",
- "count": 1,
+ "generated_at": "2026-12-25 11:20",
+ "latest": "2026-12-25",
+ "count": 2,
  "dates": [
+  "2026-12-25",
   "2026-12-24"
  ],
  "issues": [
+  {
+   "date": "2026-12-25",
+   "date_long": "2026 年 12 月 25 日 · 星期五",
+   "weekday": "星期五",
+   "issue_no": "第 002 期",
+   "month": "2026-12",
+   "year": "2026",
+   "url": "issues/2026-12-25.html",
+   "md": "md/2026-12-25.md",
+   "issue_json": "data/2026-12-25/issue.json",
+   "raw_json": "data/2026-12-25/raw.json",
+   "meta_json": "data/2026-12-25/meta.json",
+   "revision": 1,
+   "generated_at": "2026-12-25 11:20",
+   "archived_at": "2026-12-25 11:20",
+   "stats": {
+    "cards": 6,
+    "briefs": 7,
+    "obs": 5,
+    "pbc": 0,
+    "terms": 16,
+    "hot": 10,
+    "trending": 9,
+    "sources": 9,
+    "sections": 6
+   },
+   "sections": [
+    {
+     "key": "pol",
+     "name": "政治",
+     "leads": [
+      "中办国办印发通知，部署 2027 年元旦春节期间工作"
+     ],
+     "items": [
+      {
+       "kind": "政策原文",
+       "type": "card",
+       "title": "中办国办印发通知，部署 2027 年元旦春节期间工作"
+      },
+      {
+       "kind": "权威述评",
+       "type": "brief",
+       "title": "新华社述评之五：聚焦群众急难愁盼，扎实办好民生实事"
+      }
+     ]
+    },
+    {
+     "key": "eco",
+     "name": "经济",
+     "leads": [
+      "财政部印发《会计人才体系建设实施方案（2026—2030年）》"
+     ],
+     "items": [
+      {
+       "kind": "政策原文",
+       "type": "card",
+       "title": "财政部印发《会计人才体系建设实施方案（2026—2030年）》"
+      },
+      {
+       "kind": "数据发布",
+       "type": "brief",
+       "title": "医保谈判药累计报销超 13.5 亿人次，减负 1.4 万亿元"
+      },
+      {
+       "kind": "权威述评",
+       "type": "brief",
+       "title": "新华社述评之四：努力塑造对外开放新格局"
+      },
+      {
+       "kind": "财政部监管局 · 绩效管理",
+       "type": "mini",
+       "title": "福建监管局：提升中央转移支付资金绩效自评抽查复核实效"
+      },
+      {
+       "kind": "财政部监管局 · 绩效管理",
+       "type": "mini",
+       "title": "宁波监管局：以绩效管理为抓手提升驻甬中央预算单位监管质效"
+      }
+     ]
+    },
+    {
+     "key": "aidev",
+     "name": "AI·开发",
+     "leads": [
+      "OpenAI 披露 17 个 Agent 的“婚礼”：自写情书、共训小模型",
+      "Claude Code 之父：95% 的日常工作已迁入云端"
+     ],
+     "items": [
+      {
+       "kind": "实验观察 · 多智能体",
+       "type": "card",
+       "title": "OpenAI 披露 17 个 Agent 的“婚礼”：自写情书、共训小模型"
+      },
+      {
+       "kind": "工程实践 · 编程智能体",
+       "type": "card",
+       "title": "Claude Code 之父：95% 的日常工作已迁入云端"
+      },
+      {
+       "kind": "观察 · 科研智能体",
+       "type": "obs",
+       "title": "北大系团队推出主动式科研智能体 Fili，并开源 RSI4S-Bench"
+      },
+      {
+       "kind": "观察 · 具身智能",
+       "type": "obs",
+       "title": "亮源新创发布 LightManip-0，称实现跨本体泛化"
+      },
+      {
+       "kind": "观察 · 社区热度",
+       "type": "hn",
+       "title": "Hacker News 今日：Shellvetica 1348 分居首，开源 AI 政策组织与英伟达新定位受关注"
+      }
+     ]
+    },
+    {
+     "key": "hum",
+     "name": "人文社科",
+     "leads": [
+      "“万里同归”成果展亮相国博：近 400 件（套）流失文物集中亮相"
+     ],
+     "items": [
+      {
+       "kind": "权威媒体 · 文博考古",
+       "type": "card",
+       "title": "“万里同归”成果展亮相国博：近 400 件（套）流失文物集中亮相"
+      },
+      {
+       "kind": "学术动态",
+       "type": "brief",
+       "title": "中国社会科学报：促进人工智能与考古学交叉融合"
+      }
+     ]
+    },
+    {
+     "key": "sci",
+     "name": "科技",
+     "leads": [
+      "国产 MMFold 抗体-抗原结构预测首选成功率达 82%"
+     ],
+     "items": [
+      {
+       "kind": "厂商白皮书 · AI for Science",
+       "type": "card",
+       "title": "国产 MMFold 抗体-抗原结构预测首选成功率达 82%"
+      },
+      {
+       "kind": "产业发布",
+       "type": "brief",
+       "title": "海信发布 E8T 系列：背光、芯片、屏幕同步升级"
+      },
+      {
+       "kind": "技术复盘",
+       "type": "brief",
+       "title": "谷歌复盘 Gemini 回归：重建训评管线，行为对齐工程化"
+      },
+      {
+       "kind": "法律与科技",
+       "type": "brief",
+       "title": "荷兰法院命令 Meta 暂停在荷兰销售智能眼镜"
+      }
+     ]
+    }
+   ],
+   "hot": [
+    "大食物观 让中国餐桌更丰盛",
+    "灵活就业人员 住房公积金",
+    "山东一个村一半人姓主父",
+    "城市更新近4.8万个项目落地",
+    "女子坐飞机看见空乘长相后泪崩",
+    "台上孙悟空专心演出 台下空无一人",
+    "医保缴费最低年限 男30年女25年",
+    "蒙古国11个省遭遇“白灾”",
+    "研究生培养新方式来了",
+    "人民日报评“输定了”“赢麻了”论调"
+   ],
+   "trending": [
+    {
+     "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+     "delta": "+1,251",
+     "total": "170,278",
+     "lang": "Python"
+    },
+    {
+     "repo": "google-gemini/demolab",
+     "delta": "+560",
+     "total": "9,508",
+     "lang": "JavaScript"
+    },
+    {
+     "repo": "google/skills",
+     "delta": "+267",
+     "total": "27,496",
+     "lang": "Python"
+    },
+    {
+     "repo": "NVIDIA/NOCA",
+     "delta": "+1,669",
+     "total": "12,410",
+     "lang": "Python"
+    },
+    {
+     "repo": "earendil-works/pi",
+     "delta": "+422",
+     "total": "129,461",
+     "lang": "TypeScript"
+    },
+    {
+     "repo": "stablyai/orca",
+     "delta": "+3,035",
+     "total": "211,251",
+     "lang": "TypeScript"
+    },
+    {
+     "repo": "kalil0321/reverse-api-engineer",
+     "delta": "+986",
+     "total": "10,218",
+     "lang": "Python"
+    },
+    {
+     "repo": "f/prompts.chat",
+     "delta": "+127",
+     "total": "181,218",
+     "lang": "MDX"
+    },
+    {
+     "repo": "hacksider/Deep-Live-Cam",
+     "delta": "+450",
+     "total": "102,016",
+     "lang": "Python"
+    }
+   ],
+   "raw": {
+    "fetched_at": "2026-12-25T11:20:34",
+    "hot": 10,
+    "trending": 9,
+    "trending_mode": "trending",
+    "trending_note": "",
+    "hn": 6,
+    "gov": 10,
+    "mof": 10,
+    "rss": 8,
+    "rss_feeds": [
+     "量子位"
+    ],
+    "errors": [
+     "rss[机器之心]: ParseError: not well-formed (invalid token): line 7, column 82",
+     "rss[科技日报]: HTTPError: 404 Client Error: Not Found for url: https://www.stdaily.com/web/rss.xml",
+     "rss[光明日报]: HTTPError: 404 Client Error: Not Found for url: https://news.gmw.cn/rss.xml"
+    ]
+   },
+   "history": []
+  },
   {
    "date": "2026-12-24",
    "date_long": "2026 年 12 月 24 日 · 星期四",

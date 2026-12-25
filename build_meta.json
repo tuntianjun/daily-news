@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-24",
-  "issue_no": "第 001 期",
+  "date": "2026-12-25",
+  "issue_no": "第 002 期",
   "content_from_today": true,
   "live_hot_from_raw": true,
   "live_trend_from_raw": true,
@@ -11,10 +11,10 @@
   "hot_rows": 10,
   "trend_items": 9,
   "cards": 6,
-  "briefs": 8,
-  "html": "日推送_2026-12-24_初稿.html",
-  "md": "日推送_2026-12-24_初稿.md",
-  "html_bytes": 99637,
-  "md_bytes": 30554,
-  "generated_at": "2026-12-24 12:56"
+  "briefs": 7,
+  "html": "日推送_2026-12-25_初稿.html",
+  "md": "日推送_2026-12-25_初稿.md",
+  "html_bytes": 97467,
+  "md_bytes": 31460,
+  "generated_at": "2026-12-25 11:20"
 }
