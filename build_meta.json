@@ -1,20 +1,20 @@
 {
-  "date": "2026-12-25",
-  "issue_no": "第 002 期",
+  "date": "2026-12-26",
+  "issue_no": "第 003 期",
   "content_from_today": true,
   "live_hot_from_raw": true,
   "live_trend_from_raw": true,
   "live_trend_mode": "trending",
   "live_notes": [],
-  "terms": 16,
+  "terms": 20,
   "sections": 6,
   "hot_rows": 10,
   "trend_items": 9,
   "cards": 6,
   "briefs": 7,
-  "html": "日推送_2026-12-25_初稿.html",
-  "md": "日推送_2026-12-25_初稿.md",
-  "html_bytes": 97467,
-  "md_bytes": 31460,
-  "generated_at": "2026-12-25 11:20"
+  "html": "日推送_2026-12-26_初稿.html",
+  "md": "日推送_2026-12-26_初稿.md",
+  "html_bytes": 104149,
+  "md_bytes": 36070,
+  "generated_at": "2026-12-26 18:32"
 }

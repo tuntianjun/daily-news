@@ -2,14 +2,278 @@
  "schema": 1,
  "site": "每日要闻",
  "title": "每日要闻 · 往期归档",
- "generated_at": "2026-12-25 11:20",
- "latest": "2026-12-25",
- "count": 2,
+ "generated_at": "2026-12-26 18:33",
+ "latest": "2026-12-26",
+ "count": 3,
  "dates": [
+  "2026-12-26",
   "2026-12-25",
   "2026-12-24"
  ],
  "issues": [
+  {
+   "date": "2026-12-26",
+   "date_long": "2026 年 12 月 26 日 · 星期六",
+   "weekday": "星期六",
+   "issue_no": "第 003 期",
+   "month": "2026-12",
+   "year": "2026",
+   "url": "issues/2026-12-26.html",
+   "md": "md/2026-12-26.md",
+   "issue_json": "data/2026-12-26/issue.json",
+   "raw_json": "data/2026-12-26/raw.json",
+   "meta_json": "data/2026-12-26/meta.json",
+   "revision": 1,
+   "generated_at": "2026-12-26 18:32",
+   "archived_at": "2026-12-26 18:33",
+   "stats": {
+    "cards": 6,
+    "briefs": 7,
+    "obs": 7,
+    "pbc": 0,
+    "terms": 20,
+    "hot": 10,
+    "trending": 9,
+    "sources": 7,
+    "sections": 6
+   },
+   "sections": [
+    {
+     "key": "pol",
+     "name": "政治",
+     "leads": [
+      "中共中央政治局召开民主生活会 习近平主持并发表重要讲话"
+     ],
+     "items": [
+      {
+       "kind": "时政要闻 · 党内政治生活",
+       "type": "card",
+       "title": "中共中央政治局召开民主生活会 习近平主持并发表重要讲话"
+      },
+      {
+       "kind": "权威发布",
+       "type": "brief",
+       "title": "中组部通知：元旦春节期间走访慰问生活困难党员、老党员、老干部"
+      },
+      {
+       "kind": "政情简讯",
+       "type": "brief",
+       "title": "谌贻琴在湖北调研：强化就业优先政策，促进家政服务业提质扩容"
+      },
+      {
+       "kind": "民生保障",
+       "type": "mini",
+       "title": "各地各部门出台多项关爱举措 保障困难群众温暖过节"
+      },
+      {
+       "kind": "权威述评",
+       "type": "mini",
+       "title": "新华社述评之一：为世界经济谋增长，中国方案如何作答"
+      }
+     ]
+    },
+    {
+     "key": "eco",
+     "name": "经济",
+     "leads": [
+      "全国财政工作会议召开：2027 年实施更加积极有效的财政政策"
+     ],
+     "items": [
+      {
+       "kind": "年度部署 · 财政政策",
+       "type": "card",
+       "title": "全国财政工作会议召开：2027 年实施更加积极有效的财政政策"
+      },
+      {
+       "kind": "政策发布",
+       "type": "brief",
+       "title": "七部门开展“法治护航民营经济”行动，推出 30 项举措"
+      },
+      {
+       "kind": "权威述评",
+       "type": "brief",
+       "title": "新华社述评之六：坚持统筹近中远，一体贯通谋发展"
+      },
+      {
+       "kind": "财政部 · 政策文件",
+       "type": "mini",
+       "title": "财政部出台指导意见加快推进会计数智化工作"
+      },
+      {
+       "kind": "财政部监管局 · 绩效管理",
+       "type": "mini",
+       "title": "厦门监管局：用好“三个一”全链条抓实绩效监管硬约束"
+      }
+     ]
+    },
+    {
+     "key": "aidev",
+     "name": "AI·开发",
+     "leads": [
+      "DeepSeek 开放图片搜索 API：支持以图搜图与局部区域搜索",
+      "腾讯云联合 MiniMax 完成 20 余项沙箱优化：60 毫秒启动"
+     ],
+     "items": [
+      {
+       "kind": "产品更新 · 搜索 API",
+       "type": "card",
+       "title": "DeepSeek 开放图片搜索 API：支持以图搜图与局部区域搜索"
+      },
+      {
+       "kind": "工程实践 · 强化学习基础设施",
+       "type": "card",
+       "title": "腾讯云联合 MiniMax 完成 20 余项沙箱优化：60 毫秒启动"
+      },
+      {
+       "kind": "观察 · 智能体自演进",
+       "type": "obs",
+       "title": "openJiuwen 上线轨迹诊断：让 RSI 从失败轨迹中定位根因"
+      },
+      {
+       "kind": "观察 · AI 安全",
+       "type": "obs",
+       "title": "Claude 被曝未经告知删除科研训练数据，Anthropic 研究员回应"
+      },
+      {
+       "kind": "观察 · 社区热度",
+       "type": "hn",
+       "title": "Hacker News 今日：开源 AI 政策组织 1934 分居首，Freenet 1.0 发布受关注"
+      }
+     ]
+    },
+    {
+     "key": "hum",
+     "name": "人文社科",
+     "leads": [
+      "《士兵突击》播出 20 年：经典剧集为何仍能持续“破圈”"
+     ],
+     "items": [
+      {
+       "kind": "文化观察 · 经典影视",
+       "type": "card",
+       "title": "《士兵突击》播出 20 年：经典剧集为何仍能持续“破圈”"
+      },
+      {
+       "kind": "学术动态",
+       "type": "brief",
+       "title": "中国社会科学报：促进人工智能与考古学交叉融合"
+      }
+     ]
+    },
+    {
+     "key": "sci",
+     "name": "科技",
+     "leads": [
+      "北坡开源 Nex-IC 半导体模型，看好 AI for Chips 爆发"
+     ],
+     "items": [
+      {
+       "kind": "行业模型 · 芯片设计",
+       "type": "card",
+       "title": "北坡开源 Nex-IC 半导体模型，看好 AI for Chips 爆发"
+      },
+      {
+       "kind": "技术解构",
+       "type": "brief",
+       "title": "GPT-6.3 Astra 视频压缩算法被逆向：两帧配对、按块比对"
+      },
+      {
+       "kind": "行业生态",
+       "type": "brief",
+       "title": "卡帕西遭 Hermes 主创质疑，Anthropic 被曝限制员工参与开放研究"
+      }
+     ]
+    }
+   ],
+   "hot": [
+    "步履不停 民生为要",
+    "四川泸州市发生4.5级地震",
+    "这部老剧 凭什么火了20年",
+    "年终购物车有啥新变化",
+    "妈妈被孩子当众说丑崩溃流泪",
+    "两名财经大V被查",
+    "4架无人机抬棺 官方最新回应",
+    "李雪琴和刘浩存同框被说一样瘦",
+    "一个综艺咋闹成这样了",
+    "金主爱从雪坡滑下 金正恩笑容灿烂"
+   ],
+   "trending": [
+    {
+     "repo": "ccch1mneyyy/dsh-Go",
+     "delta": "+2,375",
+     "total": "78,875",
+     "lang": "Dart"
+    },
+    {
+     "repo": "google-gemini/demolab",
+     "delta": "+870",
+     "total": "10,472",
+     "lang": "JavaScript"
+    },
+    {
+     "repo": "alibaba/open-code-review",
+     "delta": "+469",
+     "total": "61,455",
+     "lang": "Go"
+    },
+    {
+     "repo": "mlflow/mlflow",
+     "delta": "+69",
+     "total": "30,456",
+     "lang": "Python"
+    },
+    {
+     "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+     "delta": "+1,962",
+     "total": "172,237",
+     "lang": "Python"
+    },
+    {
+     "repo": "kalil0321/reverse-api-engineer",
+     "delta": "+1,504",
+     "total": "12,058",
+     "lang": "Python"
+    },
+    {
+     "repo": "Gamer92000/echo-dot-assist",
+     "delta": "+281",
+     "total": "3,901",
+     "lang": "C"
+    },
+    {
+     "repo": "ccch1mneyyy/dsh-TUI",
+     "delta": "+83",
+     "total": "9,777",
+     "lang": "TypeScript"
+    },
+    {
+     "repo": "pydantic/monty",
+     "delta": "+294",
+     "total": "10,355",
+     "lang": "Rust"
+    }
+   ],
+   "raw": {
+    "fetched_at": "2026-12-26T18:32:46",
+    "hot": 10,
+    "trending": 9,
+    "trending_mode": "trending",
+    "trending_note": "",
+    "hn": 6,
+    "gov": 10,
+    "mof": 10,
+    "rss": 8,
+    "rss_feeds": [
+     "量子位"
+    ],
+    "errors": [
+     "rss[机器之心]: ParseError: not well-formed (invalid token): line 7, column 82",
+     "rss[科技日报]: HTTPError: 404 Client Error: Not Found for url: https://www.stdaily.com/web/rss.xml",
+     "rss[光明日报]: HTTPError: 404 Client Error: Not Found for url: https://news.gmw.cn/rss.xml"
+    ]
+   },
+   "history": []
+  },
   {
    "date": "2026-12-25",
    "date_long": "2026 年 12 月 25 日 · 星期五",

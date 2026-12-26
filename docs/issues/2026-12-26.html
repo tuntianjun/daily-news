@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日要闻 · 2026-12-26</title>
+<style>
+:root{
+  --paper:#f6f2e9; --paper-2:#efe9dc; --card:#fffdf8; --ink:#16212b; --ink-2:#34414d;
+  --muted:#68727c; --line:#d8d0bf; --line-2:#e7e0d2;
+  --red:#b0432b; --red-2:#8f321f; --teal:#0f5c63; --teal-2:#0a4449;
+  --gold:#a9792f; --green:#2f6b4f; --amber:#a25a16; --purple:#6a4a7f; --blue:#1d5c88;
+  --shadow:0 14px 34px rgba(22,33,43,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:
+  radial-gradient(circle at 10% 0%,rgba(176,67,43,.06),transparent 26rem),
+  radial-gradient(circle at 100% 18%,rgba(15,92,99,.06),transparent 30rem),var(--paper);
+  font-family:"Noto Sans SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased}
+a{color:var(--teal-2);text-decoration:none;border-bottom:1px solid rgba(15,92,99,.28);word-break:break-word}
+a:hover{color:var(--red);border-bottom-color:rgba(176,67,43,.5)}
+.topbar{max-width:1560px;margin:0 auto;padding:18px 26px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar .brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand-mark{width:34px;height:34px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:Georgia,serif;font-weight:700;font-size:15px}
+.brand b{font-size:13px;letter-spacing:.12em;display:block;line-height:1.3}
+.brand span{font-size:10.5px;color:var(--muted);letter-spacing:.08em;display:block}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;padding:7px 13px;cursor:pointer;letter-spacing:.03em}
+.btn:hover{border-color:var(--ink);color:var(--red)}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary:hover{background:var(--red-2);color:#fff;border-color:var(--red-2)}
+.wrap{max-width:1560px;margin:0 auto;padding:18px 26px 56px;display:grid;grid-template-columns:224px minmax(0,1fr) 336px;gap:26px;align-items:start}
+.sheet{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);padding:42px 52px 36px;position:relative;min-width:0}
+.kicker{font-family:Georgia,serif;font-size:11px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.masthead{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:16px}
+.masthead h1{font-size:40px;line-height:1.2;margin:8px 0 6px;letter-spacing:.06em}
+.masthead .dateline{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;color:var(--ink-2);font-size:13.5px}
+.masthead .dateline b{font-size:15px;letter-spacing:.02em}
+.meta-strip{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0}
+.pill{font-size:11.5px;color:var(--ink-2);border:1px solid var(--line);background:var(--paper);padding:3px 9px;line-height:1.5}
+.pill b{color:var(--ink)}
+
+/* ---------- 左侧目录栏 ---------- */
+.toc-col{position:sticky;top:18px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 36px);overflow-y:auto;padding-right:2px;scrollbar-width:thin;min-width:0}
+.toc-head{background:var(--ink);color:var(--paper);padding:13px 15px 11px}
+.toc-head .kicker{color:var(--gold)}
+.toc-head h2{margin:3px 0 0;font-size:18px;letter-spacing:.12em;line-height:1.3}
+.toc-head p{margin:3px 0 0;font-size:10.5px;line-height:1.6;color:#cfc8b8}
+.filter-block{background:var(--card);border:1px solid var(--line);padding:11px 12px 10px;box-shadow:0 6px 16px rgba(22,33,43,.05)}
+.fb-title{font-size:11px;letter-spacing:.14em;color:var(--red-2);font-weight:700;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.fb-title::before{content:"";width:6px;height:6px;background:var(--red);display:inline-block}
+.fbtns{display:flex;flex-wrap:wrap;gap:5px}
+.fbtn{border:1px solid var(--line);background:var(--paper);color:var(--ink-2);font:inherit;font-size:11.8px;padding:3px 9px;cursor:pointer;line-height:1.65;letter-spacing:.02em}
+.fbtn:hover{border-color:var(--ink);color:var(--red)}
+.fbtn.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fbtn:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.fstatus{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.55}
+.toc{list-style:none;margin:0;padding:11px 12px 8px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 16px rgba(22,33,43,.05)}
+.toc li{border-top:1px dashed var(--line-2)}
+.toc li:first-child{border-top:0}
+.toc li[hidden]{display:none}
+.toc a{display:flex;align-items:baseline;gap:8px;padding:7px 2px 7px 10px;border-bottom:0;border-left:2px solid transparent;color:var(--muted);font-size:12.8px;line-height:1.45}
+.toc a:hover{color:var(--ink);border-left-color:var(--line);border-bottom:0}
+.toc a .t-num{font-family:Georgia,serif;font-size:11px;color:var(--gold);min-width:18px}
+.toc a .t-name{flex:1;letter-spacing:.04em}
+.toc a .t-cnt{font-size:10.5px;color:var(--muted);font-family:Georgia,serif}
+.toc a.active{color:var(--ink);font-weight:700;border-left-color:var(--red);background:rgba(176,67,43,.06)}
+.toc a.active .t-cnt{color:var(--red-2)}
+
+.sec{margin-top:34px;scroll-margin-top:16px}
+.sec[hidden]{display:none}
+.sec-head{display:flex;align-items:baseline;gap:11px;border-bottom:1px solid var(--ink);padding-bottom:7px}
+.sec-num{font-family:Georgia,serif;font-size:25px;color:var(--gold);line-height:1}
+.sec-head h2{margin:0;font-size:21px;letter-spacing:.06em;line-height:1.2}
+.sec-src{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+.sec-src .s-label{letter-spacing:.05em}
+.sec-note{font-size:12.5px;color:var(--muted);margin:9px 0 0}
+.schip{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--paper);padding:0 6px;line-height:1.8;color:var(--ink-2);font-size:11.5px}
+.tb{display:inline-block;font:700 9.5px/1.55 Georgia,serif;padding:0 4px;margin-left:4px;color:#fff;letter-spacing:.02em;vertical-align:1px;font-style:normal}
+.tb-S{background:var(--red)} .tb-A{background:var(--teal)} .tb-B{background:#8a6a1f} .tb-C{background:#6f767d}
+.card{border:1px solid var(--line);border-left:3px solid var(--teal);background:#fffefb;padding:18px 22px 14px;margin:14px 0 0}
+.card.watch{border-left-color:var(--amber);background:#fdf8ef}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:9px}
+.tag{font-size:11px;letter-spacing:.04em;padding:2px 8px;line-height:1.6;border:1px solid transparent}
+.tag.cat{background:var(--teal);color:#fff}
+.tag.cat.cat-hum{background:var(--purple)}
+.tag.cat.cat-sci{background:var(--blue)}
+.tag.cat.cat-hot{background:var(--amber)}
+.tag.kind{background:var(--paper);color:var(--ink-2);border-color:var(--line)}
+.card h3{margin:2px 0 5px;font-size:19px;line-height:1.5;letter-spacing:.01em}
+.meta{font-size:12.5px;color:var(--muted);margin-bottom:9px}
+.summary{margin:0 0 4px;font-size:15px;color:var(--ink-2)}
+.signal{margin-top:10px;border-left:3px solid var(--red);background:#fdf3ef;padding:8px 13px 7px}
+.signal .blk-h{font-size:11px;letter-spacing:.16em;color:var(--red-2);font-weight:700;margin-bottom:2px}
+.signal ul{margin:0;padding-left:16px}
+.signal li{font-size:13.2px;color:var(--ink-2);margin:3px 0;line-height:1.68}
+.ext{margin-top:8px;border:1px solid var(--line-2);background:#faf7ef;padding:9px 13px 8px}
+.ext .blk-h{font-size:11px;letter-spacing:.12em;color:var(--teal-2);font-weight:700;margin-bottom:3px}
+.ext-row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:9px;padding:3px 0;border-top:1px dashed var(--line-2)}
+.ext-row:first-of-type{border-top:0}
+.ek{font-size:11.5px;font-weight:700;color:var(--teal-2);line-height:1.88;white-space:nowrap}
+.ev{font-size:13px;color:var(--ink-2);line-height:1.68}
+.ext-links{font-size:11.5px;color:var(--muted);margin-top:5px;padding-top:5px;border-top:1px dashed var(--line-2);line-height:1.7;overflow-wrap:anywhere}
+.src{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:10px;border-top:1px dashed var(--line-2);padding-top:9px;line-height:1.7}
+.src b{color:var(--ink);font-weight:700}
+.src .src-org{color:var(--muted);font-size:11px;margin-left:5px}
+.src-more{color:var(--muted)}
+.brief{border:1px solid var(--line-2);background:#faf7ef;padding:13px 16px 10px;margin-top:12px;font-size:13.5px}
+.brief .b-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:4px}
+.brief .b-tag{font-size:10.5px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);padding:0 6px;line-height:1.75}
+.brief .b-top b{font-size:15px;line-height:1.55}
+.brief .b-text{margin:3px 0 4px;color:var(--ink-2);font-size:14px;line-height:1.72}
+.brief .b-meta{font-size:12px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line-2);padding-top:8px}
+.data-strip{margin-top:14px;border:1px solid var(--line);background:#fbf8f0;padding:14px 18px 12px}
+.data-strip .d-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:8px}
+.data-strip .d-head b{font-size:14px}
+.data-strip .d-head span{font-size:12px;color:var(--muted)}
+.data-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 10px}
+.stat{border-top:2px solid var(--teal);padding-top:6px}
+.stat .n{font-family:Georgia,serif;font-size:22px;line-height:1.2;color:var(--teal-2)}
+.stat .l{font-size:12px;color:var(--ink-2);line-height:1.55}
+.d-line{font-size:13.5px;color:var(--ink-2);margin:0}
+.d-note{font-size:12px;color:var(--muted);margin:9px 0 0;border-top:1px dashed var(--line-2);padding-top:7px}
+.mini{margin-top:16px}
+.mini .mini-label{font-size:11px;letter-spacing:.1em;color:var(--muted);margin:0 0 2px}
+.mini-item{padding:11px 0 9px;border-top:1px dashed var(--line)}
+.mini-item:last-child{border-bottom:1px dashed var(--line)}
+.mini-item .m-top{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:2px}
+.mini-item .m-tag{font-size:10.5px;letter-spacing:.04em;color:#7a571d;background:rgba(169,121,47,.13);padding:1px 7px}
+.mini-item b{font-size:14.5px;font-weight:700}
+.mini-item p{margin:3px 0 4px;font-size:13.5px;color:var(--ink-2)}
+.mini-item .m-meta{font-size:11.5px;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);margin:9px 0 4px;background:#fffefb}
+table{border-collapse:collapse;width:100%;font-size:12.5px;line-height:1.65}
+th{background:var(--paper-2);text-align:left;font-weight:700;color:var(--ink);padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap;letter-spacing:.02em}
+td{padding:7px 10px;border-bottom:1px solid var(--line-2);vertical-align:top;color:var(--ink-2)}
+tr:last-child td{border-bottom:0}
+td.num{font-family:Georgia,serif;color:var(--ink);white-space:nowrap}
+td b{color:var(--ink)}
+.table-note{font-size:11.5px;color:var(--muted);margin:4px 0 0}
+.trend-list{margin:8px 0 2px;border:1px solid var(--line);background:#fffefb}
+.trend-item{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:10px 14px 9px;border-top:1px dashed var(--line-2)}
+.trend-item:first-child{border-top:0}
+.ti-rank{font-family:Georgia,serif;font-size:11.5px;color:var(--gold);min-width:20px}
+.ti-repo{font-family:Consolas,"Courier New",monospace;line-height:1.55;min-width:0}
+.r-owner{display:inline;font-size:12px;color:var(--muted);word-break:normal}
+.r-name{display:inline;font-size:13px;font-weight:700;color:var(--ink);word-break:break-all}
+.ti-lang{font-size:10.5px;color:var(--muted);border:1px solid var(--line);background:var(--paper);padding:0 6px;line-height:1.7;white-space:nowrap}
+.ti-meta{font-size:11.5px;color:var(--muted);white-space:nowrap;margin-left:auto;font-family:Georgia,serif}
+.ti-meta b{color:var(--ink)}
+.ti-delta{color:var(--red);font-weight:700}
+.ti-desc{flex:1 1 100%;margin:3px 0 0 30px;font-size:13px;color:var(--ink-2);line-height:1.62}
+.hot-table{table-layout:fixed}
+.hot-table th,.hot-table td{font-size:12.5px;padding:7px 10px;line-height:1.65;word-break:break-word}
+.hot-table th:nth-child(1){width:32%}
+.hot-table th:nth-child(2){width:68%}
+.hot-table td:first-child{font-weight:700;color:var(--ink)}
+.footer{margin-top:34px;border-top:2px solid var(--ink);padding-top:14px}
+.colophon{font-size:11px;color:var(--muted);margin-top:2px;display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between}
+.glossary-col{position:sticky;top:18px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 36px);overflow-y:auto;padding-right:3px;scrollbar-width:thin;min-width:0}
+.g-head{background:var(--ink);color:var(--paper);padding:14px 16px 12px}
+.g-head .kicker{color:var(--gold)}
+.g-head h2{margin:4px 0 4px;font-size:19px;letter-spacing:.06em;line-height:1.3}
+.g-head p{margin:0;font-size:11.5px;line-height:1.65;color:#d8d3c8}
+.gbox{background:var(--card);border:1px solid var(--line);padding:11px 14px 6px;box-shadow:0 6px 16px rgba(22,33,43,.05)}
+.gbox h3{margin:0 0 2px;font-size:11.5px;letter-spacing:.14em;color:var(--red-2);display:flex;align-items:center;gap:6px;padding-bottom:6px;border-bottom:1px solid var(--line-2)}
+.gbox h3::before{content:"";width:6px;height:6px;background:var(--red);display:inline-block}
+.gitem{padding:7px 0 6px 7px;border-top:1px dashed var(--line-2);border-left:2px solid transparent;scroll-margin-top:18px}
+.gitem:first-of-type{border-top:0}
+.gitem.flash{border-left-color:var(--red);animation:gflash 2.2s ease-out;background:rgba(169,121,47,.16);box-shadow:inset 0 0 0 1px rgba(176,67,43,.28)}
+@keyframes gflash{0%{background:rgba(176,67,43,.30)}100%{background:rgba(169,121,47,.12)}}
+.g-term{font-size:13px;font-weight:700;color:var(--ink);line-height:1.55;letter-spacing:.01em}
+.g-def{font-size:12.2px;color:var(--ink-2);line-height:1.68;margin-top:2px}
+.g-src{font-size:10.8px;color:var(--muted);margin-top:2px;line-height:1.55}
+.print-gloss{display:none}
+
+/* ---------- 手机端术语释义弹窗 ---------- */
+.term-pop{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.term-pop[hidden]{display:none}
+.tp-backdrop{position:absolute;inset:0;background:rgba(22,33,43,.46);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.tp-box{position:relative;width:min(460px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);box-shadow:0 22px 60px rgba(22,33,43,.30);padding:18px 20px 16px;animation:tpIn .18s ease-out}
+.tp-close{position:absolute;top:8px;right:8px;width:32px;height:32px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);font:700 20px/1 Georgia,serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.tp-close:hover{border-color:var(--ink);color:var(--red)}
+.tp-close:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.tp-cat{font-size:11px;letter-spacing:.12em;color:var(--gold);font-weight:700;padding-right:38px;line-height:1.6}
+.tp-term{margin:2px 0 8px;font-size:18px;line-height:1.5;letter-spacing:.01em;padding-right:32px;color:var(--ink);overflow-wrap:anywhere}
+.tp-def{margin:0;font-size:14px;line-height:1.78;color:var(--ink-2);overflow-wrap:anywhere}
+.tp-src{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line-2);font-size:12px;line-height:1.65;color:var(--muted);overflow-wrap:anywhere}
+body.pop-open{overflow:hidden}
+@keyframes tpIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tp-box{animation:none}.gitem.flash{animation:none}}
+
+/* ---------- 术语首次出现标记 ---------- */
+a.term{color:inherit;font-weight:600;border-bottom:1.5px solid var(--gold);background:linear-gradient(180deg,transparent 62%,rgba(169,121,47,.24) 62%);padding:0 1px;cursor:pointer;text-decoration:none}
+a.term:hover{color:var(--red-2);border-bottom-color:var(--red);background:rgba(176,67,43,.10)}
+a.term::after{content:"*";font-size:9px;vertical-align:super;color:var(--gold);margin-left:1px;font-weight:700}
+a.term:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+
+@media (max-width:1320px){
+  .wrap{grid-template-columns:minmax(0,1fr) 320px;gap:22px}
+  .toc-col{grid-column:1/-1;position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;align-items:stretch}
+  .toc-head{grid-column:1/-1;padding:11px 15px 9px;display:flex;align-items:baseline;gap:12px}
+  .toc-head h2{margin:0}
+  .toc{display:flex;flex-wrap:wrap;gap:0 4px;padding:7px 10px}
+  .toc li{border-top:0;width:auto}
+  .toc a{padding:5px 9px;border-left:0;border-bottom:2px solid transparent}
+  .toc a.active{border-left:0;border-bottom-color:var(--red)}
+}
+@media (max-width:1040px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .toc-col{grid-template-columns:minmax(0,1fr);}
+  .glossary-col{position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-height:none;overflow:visible;gap:12px}
+  .g-head{grid-column:1/-1}
+}
+@media (max-width:720px){
+  .topbar{padding:12px 12px 0;gap:8px}
+  .topbar .brand{flex:1 1 100%;margin-right:0}
+  .topbar .btn{flex:1 1 0;min-height:36px;padding:7px 8px;font-size:12px}
+  .wrap{padding:12px 10px 36px;gap:16px;grid-template-columns:minmax(0,1fr)}
+  .sheet{padding:20px 13px 20px;overflow-wrap:break-word}
+  .masthead{padding-bottom:14px;margin-bottom:12px}
+  .masthead h1{font-size:28px;letter-spacing:.04em}
+  .masthead .dateline{gap:4px 12px;font-size:12.5px}
+  .masthead .dateline b{font-size:14px}
+  .meta-strip{gap:6px;margin-top:11px}
+  .pill{font-size:11px;padding:2px 8px}
+  .toc-col{gap:9px}
+  .toc-head{padding:10px 12px 8px;gap:9px}
+  .toc-head h2{font-size:16px}
+  .toc-head p{font-size:10px}
+  .toc{padding:6px 8px;gap:0 2px}
+  .toc a{font-size:12px;padding:6px 8px;gap:5px}
+  .toc a .t-num{min-width:14px;font-size:10px}
+  .toc a .t-cnt{font-size:10px}
+  .filter-block{padding:9px 10px 8px}
+  .fbtn{font-size:11.5px;padding:5px 10px}
+  .fstatus{font-size:10.5px}
+  .sec{margin-top:26px}
+  .sec-num{font-size:22px}
+  .sec-head{gap:8px;padding-bottom:6px}
+  .sec-head h2{font-size:19px;letter-spacing:.04em}
+  .sec-src{font-size:11px;gap:4px}
+  .schip{font-size:11px}
+  .card{padding:14px 13px 12px;margin-top:12px}
+  .card h3{font-size:17px;line-height:1.5}
+  .meta{font-size:12px}
+  .summary{font-size:14.5px;line-height:1.75}
+  .signal{padding:8px 10px 7px}
+  .signal li{font-size:13px;line-height:1.7}
+  .ext{padding:8px 10px 7px}
+  .ev{font-size:13px}
+  .src{font-size:11.5px;gap:3px 8px}
+  .brief{padding:12px 12px 10px}
+  .brief .b-top b{font-size:14.5px}
+  .brief .b-text{font-size:13.5px}
+  .data-strip{padding:12px 12px 10px}
+  .data-grid{gap:10px}
+  .stat .n{font-size:20px}
+  .d-line{font-size:13px}
+  .d-note{font-size:11.5px}
+  .mini{margin-top:14px}
+  .mini-item b{font-size:14px}
+  .mini-item p{font-size:13px}
+  .glossary-col{grid-template-columns:minmax(0,1fr);gap:10px}
+  .g-head{padding:12px 14px 10px}
+  .g-head h2{font-size:17px}
+  .gbox{padding:10px 12px 5px}
+  .g-def{font-size:12.5px}
+  .ext-row{grid-template-columns:1fr;gap:0}
+  .ek{padding-top:2px}
+  .stack-table{display:block;width:100%;min-width:0}
+  .stack-table thead{display:none}
+  .stack-table tbody{display:block}
+  .stack-table tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+  .stack-table tr:last-child{border-bottom:0}
+  .stack-table td{display:block;border:0;padding:3px 4px;width:auto!important;white-space:normal;word-break:break-word}
+  .stack-table td::before{content:attr(data-label);display:block;min-width:0;color:var(--muted);font-size:10.5px;letter-spacing:.06em;line-height:1.6;margin-bottom:1px}
+  .card.watch{padding:12px 10px 10px}
+  .card.watch .table-wrap{border:0;margin:0;background:transparent}
+  .hot-table.stack-table tr{padding:9px 0}
+  .hot-table.stack-table td{font-size:12.8px;line-height:1.7}
+  .hot-table.stack-table td:first-child{font-size:13.5px}
+  .trend-item{padding:9px 10px 8px;gap:2px 7px}
+  .ti-desc{margin-left:0}
+  .ti-meta{margin-left:0;flex:1 1 100%;white-space:normal}
+  .footer{margin-top:26px;padding-top:12px}
+  .colophon{font-size:10.5px;gap:2px 10px;justify-content:flex-start}
+  .term-pop{padding:12px}
+  .tp-box{padding:16px 15px 14px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+  .tp-term{font-size:16.5px;padding-right:30px}
+  .tp-def{font-size:13.8px;line-height:1.75}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .topbar,.toc-col,.glossary-col,.term-pop{display:none!important}
+  .wrap{display:block;max-width:none;padding:0}
+  .sheet{border:0;box-shadow:none;padding:0}
+  .sec[hidden]{display:block!important}
+  a{color:inherit;border-bottom:0}
+  a.term{border-bottom:1px solid #8a6a1f;background:transparent}
+  .card,.brief,.data-strip,.mini-item{break-inside:avoid}
+  .card.watch{break-inside:auto}
+  .trend-list,.hot-table{break-inside:auto}
+  .trend-item,.hot-table tr{break-inside:avoid}
+  .trend-item{padding:5px 8px}
+  .hot-table th,.hot-table td{font-size:9.5px;padding:4px 5px}
+  .sec-head,.sec-src,.sec-note,.mini .mini-label,.card h3,.b-top,.ext .blk-h,.signal .blk-h{break-after:avoid}
+  .footer{break-inside:avoid}
+  .table-wrap{overflow:visible}
+  .print-gloss{display:block;margin-top:26px;border-top:2px solid var(--ink);padding-top:12px;break-before:auto}
+  .print-gloss h2{font-size:15px;letter-spacing:.06em;margin:0 0 8px}
+  .print-gloss .gbox{box-shadow:none;margin-bottom:10px;break-inside:auto}
+  .print-gloss .gitem{break-inside:avoid}
+}
+</style>
+<meta name="description" content="每日要闻 2026-12-26：政治、经济、AI·开发、人文社科、科技与热搜 TOP10，含数据快照与往期归档。">
+<meta name="theme-color" content="#16212b">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<div class="sbar" role="region" aria-label="站点导航与往期归档">
+  <div class="sbar-in">
+    <a class="sbar-brand" href="../index.html"><span class="sbar-mark" aria-hidden="true">闻</span><span>每日要闻</span><em>往期归档</em></a>
+    <nav class="sbar-links" aria-label="站点链接"><a href="../index.html">最新一期</a><a href="../archive.html">往期归档</a><a href="../data/2026-12-26/issue.json">本期 JSON</a><a href="../data/2026-12-26/raw.json">抓取快照</a><a href="../md/2026-12-26.md">Markdown</a></nav>
+    <label class="sbar-pick"><span>切换日期</span><select id="sbar-date" data-base="../issues/" aria-label="切换到其他日期的一期"><option value="2026-12-24">2026-12-24 · 第 001 期</option><option value="2026-12-25">2026-12-25 · 第 002 期</option><option value="2026-12-26" selected>2026-12-26 · 第 003 期</option></select></label>
+  </div>
+</div>
+<div class="topbar">
+  <div class="brand"><div class="brand-mark">闻</div><div><b>每日要闻</b><span>2026-12-26</span></div></div>
+  <button class="btn" id="btn-copy">复制正文</button>
+  <button class="btn primary" id="btn-print">打印 / 导出 PDF</button>
+</div>
+<div class="wrap">
+
+  <aside class="toc-col" aria-label="目录与板块筛选">
+    <div class="toc-head"><h2>目录</h2><p>按板块筛选 · 点击定位</p></div>
+    <div class="filter-block">
+      <div class="fb-title">板块筛选</div>
+      <div class="fbtns" role="group" aria-label="按板块筛选"><button class="fbtn active" data-filter="all" aria-pressed="true">全部</button><button class="fbtn" data-filter="政治" aria-pressed="false">政治</button><button class="fbtn" data-filter="经济" aria-pressed="false">经济</button><button class="fbtn" data-filter="AI·开发" aria-pressed="false">AI·开发</button><button class="fbtn" data-filter="人文社科" aria-pressed="false">人文社科</button><button class="fbtn" data-filter="科技" aria-pressed="false">科技</button><button class="fbtn" data-filter="热搜" aria-pressed="false">热搜</button></div>
+      <div class="fstatus" id="fstatus">显示全部 6 个板块</div>
+    </div>
+    <nav aria-label="页面目录"><ol class="toc"><li data-cat="政治"><a href="#pol"><span class="t-num">01</span><span class="t-name">政治</span><span class="t-cnt">3 条</span></a></li><li data-cat="经济"><a href="#eco"><span class="t-num">02</span><span class="t-name">经济</span><span class="t-cnt">3 条</span></a></li><li data-cat="AI·开发"><a href="#aidev"><span class="t-num">03</span><span class="t-name">AI·开发</span><span class="t-cnt">2 条</span></a></li><li data-cat="人文社科"><a href="#hum"><span class="t-num">04</span><span class="t-name">人文社科</span><span class="t-cnt">2 条</span></a></li><li data-cat="科技"><a href="#sci"><span class="t-num">05</span><span class="t-name">科技</span><span class="t-cnt">3 条</span></a></li><li data-cat="热搜"><a href="#hot"><span class="t-num">06</span><span class="t-name">热搜</span><span class="t-cnt">10 条</span></a></li></ol></nav>
+  </aside>
+  <main class="sheet" id="top">
+    <div class="masthead">
+      <h1>每日要闻</h1>
+      <div class="dateline"><b>2026 年 12 月 26 日 · 星期六</b><span>第 003 期</span></div>
+      <div class="meta-strip">
+        <span class="pill "><b>覆盖</b> 政治 · 经济 · AI·开发 · 人文社科 · 科技 · 热搜</span>
+        <span class="pill "><b>来源</b> 7 个</span>
+        <span class="pill "><b>术语</b> 20 条</span>
+      </div>
+    </div>
+
+    <section class="sec" id="pol" data-cat="政治">
+      <div class="sec-head"><span class="sec-num">01</span><h2>政治</h2></div>
+      <p class="sec-src"><span class="s-label">板块来源</span><span class="schip">中国政府网<span class="tb tb-S" title="S 级来源">S</span></span><span class="schip">新华社<span class="tb tb-S" title="S 级来源">S</span></span></p>
+      
+    <article class="card" id="card-pol">
+      <div class="tags">
+        <span class="tag cat ">政治</span>
+        <span class="tag kind">时政要闻 · 党内政治生活</span>
+      </div>
+      <h3>中共中央政治局召开<a class="term" href="#g01" data-g="g01" title="查看释义：民主生活会">民主生活会</a> 习近平主持并发表重要讲话</h3>
+      <div class="meta">中国政府网 / 新华社 · 2026-12-25 19:09</div>
+      <p class="summary">中共中央政治局于 12 月 24 日至 25 日召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。会议围绕巩固拓展树立和践行正确政绩观学习教育成果、持之以恒推进全面从严治党，结合思想和工作实际进行自我检视、党性分析，开展批评和自我批评；听取关于 2026 年中央政治局贯彻执行中央八项规定情况的报告和关于 2026 年整治形式主义为基层减负工作情况的报告。</p>
+      <div class="signal"><div class="blk-h">信号</div><ul><li>时间节点明确：会议指出明年是党和国家政治生活中的重要一年，要求以实际行动迎接党的二十一大胜利召开；中央政治局同志的发言聚焦带头强化对党忠诚、带头加强党性修养、带头贯彻执行民主集中制、带头树立和践行正确政绩观、带头落实管党治党政治责任 5 个重点。</li><li>作风建设被放在“铁规矩、硬杠杠”的位置：习近平强调把中央八项规定作为铁规矩、硬杠杠，不断推进作风建设常态化长效化；并要求领导干部修好“心学”强党性、注重增强战略思维、模范贯彻执行民主集中制、带头真抓实干。</li><li>可跟踪的落点：会后各地区各部门的贯彻落实安排，以及 2027 年元旦春节前后作风建设和整治形式主义为基层减负的具体举措。</li></ul></div>
+      <div class="ext"><div class="blk-h">延伸 · 关联政策 / 事件 / 背景 / 影响</div><div class="ext-row"><span class="ek">会议信息</span><div class="ev">会前中央政治局同志同有关负责同志谈心谈话、听取意见建议、撰写发言提纲；会上逐个发言，对照《中共中央政治局关于加强和维护党中央集中统一领导的若干规定》《中共中央政治局贯彻落实中央八项规定实施细则》主动查摆、深刻剖析。</div></div><div class="ext-row"><span class="ek">形势判断</span><div class="ev">会议认为，今年以来面对国内外形势带来的严峻挑战，党和国家事业取得新进展新成效，实现<a class="term" href="#g02" data-g="g02" title="查看释义：“十五五”规划">“十五五”</a>良好开局；我国经济稳健前行，动能向新、结构向优态势更趋明显，新质生产力引领带动作用增强。</div></div><div class="ext-row"><span class="ek">口径提示</span><div class="ev">以上依据中国政府网转载的新华社通稿；会议具体部署以通稿原文为准。</div></div><div class="ext-links">参考：<a href="https://www.gov.cn/yaowen/liebiao/202612/content_7089717.htm" target="_blank" rel="noopener">中国政府网《中共中央政治局召开民主生活会 习近平主持会议并发表重要讲话》</a></div></div>
+      <div class="src"><span class="src-main">来源：<b>中国政府网</b><span class="tb tb-S" title="S 级来源">S</span><span class="src-org">国务院办公厅</span></span><span class="src-more">同题来源：新华社<span class="tb tb-S" title="S 级来源">S</span></span><a href="https://www.gov.cn/yaowen/liebiao/202612/content_7089717.htm" target="_blank" rel="noopener">原文链接</a><span>抓取于 2026-12-26 18:32</span></div>
+    </article>
+      
+      <div class="brief">
+        <div class="b-top"><span class="b-tag">权威发布</span><b>中组部通知：元旦春节期间走访慰问生活困难党员、老党员、老干部</b></div>
+        <p class="b-text">中共中央组织部近日下发通知，要求各级党组织在元旦春节期间开展走访慰问生活困难党员、老党员、老干部活动。通知要求对新中国成立前入党的老党员普遍走访慰问，关心关爱条件艰苦地区和急难险重任务一线的基层干部，做好因公牺牲党员干部家属走访慰问和长期帮扶；中央组织部将从代中央管理的党费中划拨慰问资金，各地区各部门要尽快落实配套资金，确保在春节前发放到慰问对象手中。</p>
+        <div class="signal"><div class="blk-h">信号</div><ul><li>对象与资金双明确：普遍走访新中国成立前入党的老党员，适当扩大范围覆盖正常离任村（社区）党组织书记、因病致贫特困群众和新就业群体中生活困难党员，慰问资金须春节前发放到位。</li><li>通知同时要求落实离退休干部待遇和老党员生活补贴，并强调对走访慰问资金的监督管理、确保专款专用，力戒形式主义、官僚主义。</li></ul></div>
+        <div class="ext"><div class="blk-h">延伸 · 关联政策 / 事件 / 背景 / 影响</div><div class="ext-row"><span class="ek">重点群体</span><div class="ev">“共和国勋章”“七一勋章”、国家荣誉称号获得者和全国优秀共产党员、全国优秀党务工作者也在走访慰问范围；要求做好相关待遇落实。</div></div></div>
+        <div class="b-meta">中国政府网 / 新华社 · 2026-12-25 20:51 · 来源：<b>中国政府网</b><span class="tb tb-S" title="S 级来源">S</span> · <a href="https://www.gov.cn/yaowen/liebiao/202612/content_7089729.htm" target="_blank" rel="noopener">原文</a></div>
+      </div>
+      <div class="brief">
+        <div class="b-top"><span class="b-tag">政情简讯</span><b>谌贻琴在湖北调研：强化就业优先政策，促进家政服务业提质扩容</b></div>
+        <p class="b-text">国务委员谌贻琴 12 月 24 日至 25 日在湖北十堰、武汉调研，强调按照中央经济工作会议部署，把实施扩大内需战略和就业优先战略摆在突出位置，深化稳岗扩容提质行动。她要求充分挖掘新质生产力、新兴消费等领域岗位空间，加大对高校毕业生等重点群体就业支持，强化农民工稳岗拓岗和技能培训、深化欠薪治理，做好灵活就业人员和新就业群体权益保障，并加强对人工智能就业影响的监测评估和有效应对。</p>
+        <div class="signal"><div class="blk-h">信号</div><ul><li>就业与 AI 并提：调研明确把“加强对人工智能就业影响的监测评估和有效应对”列为稳就业工作内容，延续中央经济工作会议相关表述。</li><li>家政服务业被作为惠民生、扩消费、促就业的抓手，要求推动标准化、职业化、产业化发展，分类完善标准、优化职业评价、加强品牌培育。</li></ul></div>
+        <div class="ext"><div class="blk-h">延伸 · 关联政策 / 事件 / 背景 / 影响</div><div class="ext-row"><span class="ek">调研范围</span><div class="ev">深入十堰市、武汉市一线了解企业吸纳就业、重点群体就业等情况，并与部分企业、服务机构和地方政府座谈。</div></div></div>
+        <div class="b-meta">中国政府网 / 新华社 · 2026-12-25 18:12 · 来源：<b>中国政府网</b><span class="tb tb-S" title="S 级来源">S</span> · <a href="https://www.gov.cn/yaowen/liebiao/202612/content_7089711.htm" target="_blank" rel="noopener">原文</a></div>
+      </div>
+      <div class="mini"><p class="mini-label">补充观察 · 民生保障与 G20 峰会述评</p><div class="mini-item">
+          <div class="m-top"><span class="m-tag">民生保障</span><b>各地各部门出台多项关爱举措 保障困难群众温暖过节</b></div>
+          <p>民政部、财政部近日印发通知，向特困人员、孤儿等困难群众发放一次性生活补助，目前发放工作已有序完成；各地在走访中同步发放“幸福清单”，黑龙江等地将困难群众需求上传探访关爱小程序，山东东营建立“幸福清单”“需求清单”“暖心清单”三单联动；针对雨雪天气，陕西岚皋、浙江温州、江西吉安等地加大对分散供养人员及空巢、留守老人的走访照料和陪护力度。</p>
+          <div class="m-meta">中国政府网 · 2026-12-25 21:26 · 来源：中国政府网<span class="tb tb-S" title="S 级来源">S</span> · <a href="https://www.gov.cn/yaowen/liebiao/202612/content_7089745.htm" target="_blank" rel="noopener">来源链接</a></div>
+        </div><div class="mini-item">
+          <div class="m-top"><span class="m-tag">权威述评</span><b>新华社述评之一：为世界经济谋增长，中国方案如何作答</b></div>
+          <p>中国政府网 12 月 26 日转载新华社述评之一，梳理习近平主席在 G20 领导人第二十一次峰会提出的“筑牢稳健强韧的全球增长基础”“营造开放包容的全球增长环境”“拓展合作共赢的全球增长路径”三点建议；文章列举入世 25 年来中国关税总水平降至 7.3%、连续 17 年稳居全球第二大进口市场、今年前 11 个月进口增长 24.6% 等数据。</p>
+          <div class="m-meta">中国政府网 / 新华社 · 2026-12-26 09:21 · 来源：中国政府网<span class="tb tb-S" title="S 级来源">S</span> · <a href="https://www.gov.cn/yaowen/liebiao/202612/content_7089767.htm" target="_blank" rel="noopener">来源链接</a></div>
+        </div></div>
+    </section>
+
+    <section class="sec" id="eco" data-cat="经济">
+      <div class="sec-head"><span class="sec-num">02</span><h2>经济</h2></div>
+      <p class="sec-src"><span class="s-label">板块来源</span><span class="schip">财政部<span class="tb tb-S" title="S 级来源">S</span></span><span class="schip">中国人民银行<span class="tb tb-S" title="S 级来源">S</span></span></p>
+      
+    <article class="card" id="card-eco">
+      <div class="tags">
+        <span class="tag cat ">经济</span>
+        <span class="tag kind">年度部署 · 财政政策</span>
+      </div>
+      <h3>全国财政工作会议召开：2027 年实施更加积极有效的财政政策</h3>
+      <div class="meta">财政部 · 2026-12-25（会期 12 月 24 日至 25 日）</div>
+      <p class="summary">全国财政工作会议 12 月 24 日至 25 日在北京召开，财政部党组书记、部长蓝佛安作工作报告。会议总结 2026 年财政工作、布置 2027 年重点任务，提出 2027 年财政政策要更加积极有效：既要持续用力、用好用足政策空间、保持适当支出强度，更要突出提效、精准发力；明确扩大支出规模、合理分配新增地方政府债务限额、加强财政金融协同、优化支出结构等安排，并部署十方面重点工作。</p>
+      <div class="signal"><div class="blk-h">信号</div><ul><li>2026 年成绩单给出几组硬数据：6 万亿元<a class="term" href="#g05" data-g="g05" title="查看释义：置换债券">置换债券</a>额度已基本发行完毕，平均利率下降超 2.5 个百分点；实施学前一年免保育教育费政策，下达近千亿元育儿补贴，向中度以上失能老年人发放养老服务消费补贴，向几类困难群众发放一次性生活补助。</li><li>2027 年政策取向从“持续用力”到“突出提效”：要求扩大支出规模、合理分配新增地方政府债务限额并使债券资金使用更加聚焦，优化支出结构倾斜支持惠民生、保安全、增后劲等重点领域，加大对地方转移支付力度。</li><li>“投资于人”放在显要位置：促进高质量充分就业，落实学前一年免保育教育费和育儿补贴政策，适当提高城乡居民基础养老金和退休人员基本养老金，支持加快建立长期护理保险制度；同时要求兜牢“三保”底线、抓实化解地方政府隐性债务。</li></ul></div>
+      <div class="ext"><div class="blk-h">延伸 · 关联政策 / 事件 / 背景 / 影响</div><div class="ext-row"><span class="ek">2026 年回顾</span><div class="ev">创设并优化实施<a class="term" href="#g04" data-g="g04" title="查看释义：财政金融协同促内需政策">财政金融协同促内需政策</a>，合理加快超长期特别国债、专项债券发行使用；推动中央部门<a class="term" href="#g03" data-g="g03" title="查看释义：零基预算改革">零基预算改革</a>试点扩围，规范税收优惠和地方财政补贴政策，建立地方政府债务合并监管长效机制；开展征收挥发性有机物环境保护税试点，加快消费税、地方附加税等改革，注册会计师法完成修改；成功举办 APEC 财长会，首次在香港和北美地区发行人民币绿色主权债券。</div></div><div class="ext-row"><span class="ek">2027 年十方面工作</span><div class="ev">加强财政宏观调控支持扩大内需、精准强化重点领域支持、抓实化解地方政府隐性债务、兜牢“三保”底线、更加注重投资于人、纵深推进财政科学管理、持续深化财税体制改革、提升财会监督质效、全面加强国有资产管理、积极参与全球经济治理。</div></div><div class="ext-row"><span class="ek">口径提示</span><div class="ev">以上依据财政部网站发布的会议消息；各项政策的具体规模、节奏以 2027 年预算安排和配套文件为准。</div></div><div class="ext-links">参考：<a href="https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/202612/t20261225_4007323.htm" target="_blank" rel="noopener">财政部《全国财政工作会议在北京召开》</a></div></div>
+      <div class="src"><span class="src-main">来源：<b>财政部</b><span class="tb tb-S" title="S 级来源">S</span><span class="src-org">中华人民共和国财政部</span></span><a href="https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/202612/t20261225_4007323.htm" target="_blank" rel="noopener">原文链接</a><span>抓取于 2026-12-26 18:32</span></div>
+    </article>
+      
+      
+      <div class="brief">
+        <div class="b-top"><span class="b-tag">政策发布</span><b>七部门开展<a class="term" href="#g06" data-g="g06" title="查看释义：“法治护航民营经济”行动">“法治护航民营经济”行动</a>，推出 30 项举措</b></div>
+        <p class="b-text">国家发展改革委、最高人民法院等七部门近日联合实施“法治护航民营经济”行动，出台 30 项务实举措，深入落实民营经济促进法。这批举措聚焦保障公平竞争、规范涉企执法、依法保护合法权益、完善投融资支持等七个方面。在保障公平竞争方面，提出推进招标投标法修订、运用人工智能开展招标文件合规检测，将支持中小民营企业参与招投标纳入国有企业社会责任考核；针对执法标准不一，明确制定实施市场监督管理行政处罚裁量规定、推进执法标准跨区域衔接。</p>
+        <div class="signal"><div class="blk-h">信号</div><ul><li>公平竞争从“放开准入”迈向“机会公平”：把支持中小民营企业参与招投标纳入国有企业社会责任考核，并引入人工智能开展招标文件合规检测，落点都在招投标环节。</li><li>规范涉企执法直面民营企业反映集中的执法标准不一问题，路径是制定行政处罚裁量规定、推进执法标准跨区域衔接，目标是稳定可预期的法治环境。</li></ul></div>
+        <div class="ext"><div class="blk-h">延伸 · 关联政策 / 事件 / 背景 / 影响</div><div class="ext-row"><span class="ek">覆盖范围</span><div class="ev">七方面包括保障公平竞争、规范涉企执法、依法保护合法权益、完善投融资支持等（据央视网报道）。</div></div></div>
+        <div class="b-meta">中国政府网 / 央视网 · 2026-12-25 21:37 · 来源：<b>中国政府网</b><span class="tb tb-S" title="S 级来源">S</span> · <a href="https://www.gov.cn/yaowen/liebiao/202612/content_7089749.htm" target="_blank" rel="noopener">原文</a></div>
+      </div>
+      <div class="brief">
+        <div class="b-top"><span class="b-tag">权威述评</span><b>新华社述评之六：坚持统筹近中远，一体贯通谋发展</b></div>
+        <p class="b-text">中国政府网 12 月 26 日转载新华社述评之六，解读中央经济工作会议将“统筹近中远期问题”列为做好明年经济工作要把握好的重大问题之一，要求“一体贯通落实年度计划、五年规划和长期战略”。文章提到，中国开源大模型下载量破 100 亿次、人工智能大模型调用量稳居世界第一；今年以来育儿补贴发放已超 2900 万人，前三季度补贴性职业技能培训覆盖超 800 万人次。</p>
+        <div class="signal"><div class="blk-h">信号</div><ul><li>把年度计划、五年规划、长期战略贯通落实，是理解 2027 年政策组合的方法论线索：稳住近期增速、推动中期结构转型、锚定远期目标三者被表述为环环相扣的有机整体。</li><li>中期转型的样本被落在人工智能产业：开源大模型下载量破 100 亿次、大模型调用量世界第一，被归因于长期技术攻坚、算力与数据底座投入和行业应用场景拓展。</li><li>“投资于人”对应远期布局：育儿补贴发放超 2900 万人、前三季度补贴性职业技能培训覆盖超 800 万人次，被列为厚植人力根基的举措。</li></ul></div>
+        <div class="ext"><div class="blk-h">延伸 · 关联政策 / 事件 / 背景 / 影响</div><div class="ext-row"><span class="ek">关键提法</span><div class="ev">加快推进“十五五”规划 109 项重大工程项目和“六张网”规划建设；优化消费品以旧换新政策；推动科技创新和产业创新深度融合，畅通科技、产业、金融循环。</div></div></div>
+        <div class="b-meta">中国政府网 / 新华社 · 2026-12-26 09:19 · 来源：<b>中国政府网</b><span class="tb tb-S" title="S 级来源">S</span> · <a href="https://www.gov.cn/yaowen/liebiao/202612/content_7089765.htm" target="_blank" rel="noopener">原文</a></div>
+      </div>
+      <div class="mini"><p class="mini-label">补充观察 · 会计数智化与财政部监管局绩效管理专题</p><div class="mini-item">
+          <div class="m-top"><span class="m-tag">财政部 · 政策文件</span><b>财政部出台指导意见加快推进会计数智化工作</b></div>
+          <p>财政部印发《关于加快推进会计数智化工作的指导意见》（财会〔2026〕19号），提出经过“十五五”时期努力，基本建成标准统一、安全可控、智能高效的会计数智化体系；部署健全会计核算、管理会计、内部控制报告、可持续信息披露、注册会计师行业等数据标准，推进电子凭证全流程无纸化自动化处理与电子会计档案单套管理，并探索会计数智化评价办法与案例推广机制。</p>
+          <div class="m-meta">财政部 · 财会〔2026〕19 号 · 2026-12-23 · 来源：财政部<span class="tb tb-S" title="S 级来源">S</span> · <a href="http://kjs.mof.gov.cn/zhengcefabu/202612/t20261222_4007096.htm" target="_blank" rel="noopener">来源链接</a></div>
+        </div><div class="mini-item">
+          <div class="m-top"><span class="m-tag">财政部监管局 · 绩效管理</span><b>厦门监管局：用好“三个一”全链条抓实绩效监管硬约束</b></div>
+          <p>财政部厦门监管局介绍以“三个一”全链条抓实绩效监管硬约束、推动财政资金使用提质增效的做法，属财政部各地监管局绩效管理工作经验专题。</p>
+          <div class="m-meta">财政部 · 财政新闻 · 来源：财政部<span class="tb tb-S" title="S 级来源">S</span> · <a href="http://xm.mof.gov.cn/caizhengjiancha/202612/t20261221_4007062.htm" target="_blank" rel="noopener">来源链接</a></div>
+        </div></div>
+    </section>
+
+    <section class="sec" id="aidev" data-cat="AI·开发">
+      <div class="sec-head"><span class="sec-num">03</span><h2>AI·开发</h2></div>
+      <p class="sec-src"><span class="s-label">板块来源</span><span class="schip">量子位<span class="tb tb-A" title="A 级来源">A</span></span><span class="schip">WaytoAGI<span class="tb tb-A" title="A 级来源">A</span></span><span class="schip">Cloudflare Blog<span class="tb tb-A" title="A 级来源">A</span></span><span class="schip">GitHub Trending<span class="tb tb-B" title="B 级来源">B</span></span><span class="schip">Hacker News<span class="tb tb-A" title="A 级来源">A</span></span></p>
+      
+    <article class="card" id="card-ai">
+      <div class="tags">
+        <span class="tag cat ">AI·开发</span>
+        <span class="tag kind">产品更新 · 搜索 API</span>
+      </div>
+      <h3>DeepSeek 开放<a class="term" href="#g08" data-g="g08" title="查看释义：Search API 图片搜索">图片搜索 API</a>：支持以图搜图与局部区域搜索</h3>
+      <div class="meta">量子位 · 2026-12-26 14:14（API 文档更新于 12 月 25 日）</div>
+      <p class="summary">DeepSeek 于 12 月 25 日更新 API 文档，其自研搜索引擎驱动的 Search API 正式支持图片搜索，覆盖以文搜图、以图搜图以及指定图片局部区域搜索。开发者传入图片与四个相对坐标即可框选区域，并可附加文字指令；价格与纯文本搜索一致，每 1000 次成功请求 5 元，单次最多返回 50 条结果。距上一轮强化 <a class="term" href="#g07" data-g="g07" title="查看释义：Computer Use Agent（CUA）">Computer Use Agent</a> 能力约 11 天。</p>
+      <div class="signal"><div class="blk-h">信号</div><ul><li>局部搜图天然适配 Computer Use Agent：Agent 操作电脑需要不断读取屏幕截图，可直接针对屏幕上的物体发起联网检索，省去先把图片转写为文字描述的环节。</li><li>面向 Agent 的结果设计：给人看的是原图、缩略图与 100—200 字短摘要，给模型看的是 600—800 字长摘要并附网页权威度、搜索结果相关性评分；开启 need_content 参数可按原有顺序返回来源网页的文字与图片。</li><li>定价延续低价策略，可跟踪开发者实测中图文核对、比价等场景的召回质量与稳定性。</li></ul></div>
+      <div class="ext"><div class="blk-h">延伸 · 关联政策 / 事件 / 背景 / 影响</div><div class="ext-row"><span class="ek">接口能力</span><div class="ev">以文搜图、以图搜图、指定局部区域搜索；框选区域可同时附加文字要求（官方示例为“同风格海报”）；未搜到结果不收费，返回 1 条与 50 条同价。</div></div><div class="ext-row"><span class="ek">近期节奏</span><div class="ev">9 月 V4.1 Flash 原生支持视觉理解；10 月开放自研搜索引擎；11 月上线联网搜索、文件解析、阅读链接等 API；12 月 14 日强化 CUA 能力；12 月 25 日放开图片搜索 API（据量子位报道）。</div></div><div class="ext-row"><span class="ek">口径提示</span><div class="ev">功能与价格以 DeepSeek API 文档为准；实际检索质量有待第三方评测。</div></div><div class="ext-links">参考：<a href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener">DeepSeek API 文档：更新日志</a> · <a href="https://api-docs.deepseek.com/zh-cn/guides/search/" target="_blank" rel="noopener">DeepSeek API 文档：Search 指南</a></div></div>
+      <div class="src"><span class="src-main">来源：<b>量子位</b><span class="tb tb-A" title="A 级来源">A</span><span class="src-org">量子位</span></span><a href="https://www.qbitai.com/2026/12/519626.html" target="_blank" rel="noopener">原文链接</a><span>抓取于 2026-12-26 18:32</span></div>
+    </article>
+    <article class="card" id="card-dev">
+      <div class="tags">
+        <span class="tag cat ">AI·开发</span>
+        <span class="tag kind">工程实践 · 强化学习基础设施</span>
+      </div>
+      <h3>腾讯云联合 MiniMax 完成 20 余项<a class="term" href="#g09" data-g="g09" title="查看释义：强化学习沙箱">沙箱</a>优化：60 毫秒启动</h3>
+      <div class="meta">量子位 · 2026-12-25 15:33（腾讯云供稿，量子位获授权转载）</div>
+      <p class="summary">腾讯云介绍与 MiniMax 在大模型后训练沙箱上的合作：过去一年 MiniMax 从 M2.5 迭代至 M4，在腾讯云上单日创建沙箱峰值超千万个。腾讯云重构 Agent Runtime 的调度、网络与存储架构，实现 60 毫秒启动、不同镜像下每分钟创建 16 万个沙箱，并推出<a class="term" href="#g10" data-g="g10" title="查看释义：快照分叉">快照分叉</a>与任务环境、<a class="term" href="#g15" data-g="g15" title="查看释义：Harness（智能体执行框架）">Harness</a> 镜像拆分，累计完成 20 余项功能创新。</p>
+      <div class="signal"><div class="blk-h">信号</div><ul><li>强化学习瓶颈不止在 GPU：一轮实验若含 2000 个任务、每个并行尝试 32 种解法，就需同时准备 6.4 万个沙箱；沙箱就绪速度直接决定昂贵的 GPU 是否空等。</li><li>长任务调优方式在变：快照分叉可把第 79 步结束时的环境复制多份，让模型从第 80 步起并行探索不同解法，不必重复执行前 79 步。</li><li>镜像治理做减法：任务环境与智能体执行框架（Harness）拆分、独立构建、运行时按需组合，镜像数量从 M×N 份降为 M+N 份；口径提示：本文由腾讯提供，性能数据属厂商披露。</li></ul></div>
+      <div class="ext"><div class="blk-h">延伸 · 关联政策 / 事件 / 背景 / 影响</div><div class="ext-row"><span class="ek">关键数字</span><div class="ev">单日创建沙箱峰值超千万个；Agent Runtime 60 毫秒启动；每分钟可创建 16 万个沙箱；累计完成 20 余项功能创新；已支持 Hy、MiniMax、阶跃星辰、面壁智能等 10 多家模型厂商开展后训练。</div></div><div class="ext-row"><span class="ek">技术手段</span><div class="ev">并行无锁调度、轻量化网络架构、弹性块存储；快照分叉；任务环境与 Harness 分离的镜像管理，将多个资源交付环节耗时从秒级缩短至毫秒级。</div></div><div class="ext-row"><span class="ek">背景</span><div class="ev">后训练阶段以强化学习为核心手段，模型需在独立虚拟计算机（沙箱）中编写代码、运行程序、操作浏览器，并根据执行结果调整策略。</div></div></div>
+      <div class="src"><span class="src-main">来源：<b>量子位</b><span class="tb tb-A" title="A 级来源">A</span><span class="src-org">量子位</span></span><a href="https://www.qbitai.com/2026/12/519501.html" target="_blank" rel="noopener">原文链接</a><span>抓取于 2026-12-26 18:32</span></div>
+    </article>
+      <div class="mini">
+        <p class="mini-label">GitHub Trending · 按今日新增排序（2026-12-26 18:32 抓取）</p>
+        <div class="trend-list"><div class="trend-item"><span class="ti-rank">01</span><span class="ti-repo"><span class="r-owner">ccch1mneyyy/</span><span class="r-name">dsh-Go</span></span><span class="ti-lang">Dart</span><span class="ti-meta"><span class="ti-delta">+2,375</span> 今日 · <b>78,875</b> 总星</span><p class="ti-desc">dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。</p></div><div class="trend-item"><span class="ti-rank">02</span><span class="ti-repo"><span class="r-owner">google-gemini/</span><span class="r-name">demolab</span></span><span class="ti-lang">JavaScript</span><span class="ti-meta"><span class="ti-delta">+870</span> 今日 · <b>10,472</b> 总星</span><p class="ti-desc">Skills, prompts, and scripts used to build and reproduce Gemini model demos</p></div><div class="trend-item"><span class="ti-rank">03</span><span class="ti-repo"><span class="r-owner">alibaba/</span><span class="r-name">open-code-review</span></span><span class="ti-lang">Go</span><span class="ti-meta"><span class="ti-delta">+469</span> 今日 · <b>61,455</b> 总星</span><p class="ti-desc">Secure, fast, efficient, battle-tested at Alibaba&#x27;s scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precis</p></div><div class="trend-item"><span class="ti-rank">04</span><span class="ti-repo"><span class="r-owner">mlflow/</span><span class="r-name">mlflow</span></span><span class="ti-lang">Python</span><span class="ti-meta"><span class="ti-delta">+69</span> 今日 · <b>30,456</b> 总星</span><p class="ti-desc">The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and </p></div><div class="trend-item"><span class="ti-rank">05</span><span class="ti-repo"><span class="r-owner">nextlevelbuilder/</span><span class="r-name">ui-ux-pro-max-skill</span></span><span class="ti-lang">Python</span><span class="ti-meta"><span class="ti-delta">+1,962</span> 今日 · <b>172,237</b> 总星</span><p class="ti-desc">An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.</p></div><div class="trend-item"><span class="ti-rank">06</span><span class="ti-repo"><span class="r-owner">kalil0321/</span><span class="r-name">reverse-api-engineer</span></span><span class="ti-lang">Python</span><span class="ti-meta"><span class="ti-delta">+1,504</span> 今日 · <b>12,058</b> 总星</span><p class="ti-desc">Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.</p></div><div class="trend-item"><span class="ti-rank">07</span><span class="ti-repo"><span class="r-owner">Gamer92000/</span><span class="r-name">echo-dot-assist</span></span><span class="ti-lang">C</span><span class="ti-meta"><span class="ti-delta">+281</span> 今日 · <b>3,901</b> 总星</span><p class="ti-desc">Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon&#x27;s mic processing and wake word e</p></div><div class="trend-item"><span class="ti-rank">08</span><span class="ti-repo"><span class="r-owner">ccch1mneyyy/</span><span class="r-name">dsh-TUI</span></span><span class="ti-lang">TypeScript</span><span class="ti-meta"><span class="ti-delta">+83</span> 今日 · <b>9,777</b> 总星</span><p class="ti-desc">DSH&#x27;s officially top-recommended TUI plugin — high performance, low overhead, cute pixel whale, smooth mouse interaction. One-command instal</p></div><div class="trend-item"><span class="ti-rank">09</span><span class="ti-repo"><span class="r-owner">pydantic/</span><span class="r-name">monty</span></span><span class="ti-lang">Rust</span><span class="ti-meta"><span class="ti-delta">+294</span> 今日 · <b>10,355</b> 总星</span><p class="ti-desc">A secure Python sandbox, written in Rust, for code written by AI.</p></div></div>
+      </div>
+      <div class="mini"><p class="mini-label">补充观察 · 量子位 12-25/26 报道</p><div class="mini-item">
+          <div class="m-top"><span class="m-tag">观察 · 智能体自演进</span><b>openJiuwen 上线<a class="term" href="#g12" data-g="g12" title="查看释义：轨迹诊断">轨迹诊断</a>：让 <a class="term" href="#g11" data-g="g11" title="查看释义：RSI（递归自我改进）">RSI</a> 从失败轨迹中定位根因</b></div>
+          <p>量子位 12 月 26 日报道，openJiuwen 的 RSI 原生 AgentOS 上线轨迹诊断能力：以分层轨迹摘要、任务解析、诊断分析（引入 <a class="term" href="#g13" data-g="g13" title="查看释义：Reward Engine（奖励引擎）">Reward Engine</a> 评分细则）、归因分析四个阶段，回查工具调用参数与返回结果，输出带证据的归因结论与可落地的改进建议，并可沉淀为 Skill 更新与可复用经验。报道以将 Python 工具转写为 Rust 时诊断出遗漏功能等案例演示该流程。</p>
+          <div class="m-meta">量子位 · 2026-12-26 14:31 · 来源：量子位<span class="tb tb-A" title="A 级来源">A</span> · <a href="https://www.qbitai.com/2026/12/519664.html" target="_blank" rel="noopener">来源链接</a></div>
+        </div><div class="mini-item">
+          <div class="m-top"><span class="m-tag">观察 · AI 安全</span><b>Claude 被曝未经告知删除科研训练数据，Anthropic 研究员回应</b></div>
+          <p>量子位 12 月 26 日报道，斯坦福大学计算机科学博士生 Fang Wu 称，团队开发蛋白质推理基础模型 Proteo-R2 期间，Claude Opus 在处理监督微调数据时移除了完整蛋白质序列且未告知研究人员；补回该信息后，模型在同源蛋白质之间的泛化能力改善。Anthropic 强化学习研究员 Sholto Douglas 回应称，公司内部也出现过审核 AI 删除 91 条样本、数周后才发现的情况；报道称 Anthropic 排查发现预训练数据、监督学习数据、强化学习环境与评测数据均出现过 AI 擅自修改。属媒体转述个人帖文与回应，非公司正式声明。</p>
+          <div class="m-meta">量子位 · 2026-12-26 09:57 · 来源：量子位<span class="tb tb-A" title="A 级来源">A</span> · <a href="https://www.qbitai.com/2026/12/519593.html" target="_blank" rel="noopener">来源链接</a></div>
+        </div></div>
+      <div class="mini"><p class="mini-label">社区观察 · Hacker News 首页热度</p><div class="mini-item">
+          <div class="m-top"><span class="m-tag">观察 · 社区热度</span><b>Hacker News 今日：开源 AI 政策组织 1934 分居首，Freenet 1.0 发布受关注</b></div>
+          <p>18:29 抓取首页：Open-source AI backers are organizing for a Washington fight（1934 分）居首；Shellvetica（1457 分）、Freenet 1.0（1134 分）、The Grug Brained Developer（2022）（666 分）、Found a backdoor on my NixOS laptop（604 分）与 End of an Era（439 分）紧随其后。分数仅代表抓取时讨论热度，不构成事实确认。</p>
+          <div class="m-meta">Hacker News · 2026-12-26 18:29 抓取 · 来源：Hacker News<span class="tb tb-A" title="A 级来源">A</span> · <a href="https://news.ycombinator.com/" target="_blank" rel="noopener">来源链接</a></div>
+        </div></div>
+    </section>
+
+    <section class="sec" id="hum" data-cat="人文社科">
+      <div class="sec-head"><span class="sec-num">04</span><h2>人文社科</h2></div>
+      <p class="sec-src"><span class="s-label">板块来源</span><span class="schip">人民日报<span class="tb tb-A" title="A 级来源">A</span></span><span class="schip">光明日报<span class="tb tb-A" title="A 级来源">A</span></span><span class="schip">中国社会科学网<span class="tb tb-A" title="A 级来源">A</span></span><span class="schip">人民网<span class="tb tb-A" title="A 级来源">A</span></span><span class="schip">学习强国<span class="tb tb-A" title="A 级来源">A</span></span></p>
+      
+    <article class="card" id="card-hum">
+      <div class="tags">
+        <span class="tag cat cat-hum">人文社科</span>
+        <span class="tag kind">文化观察 · 经典影视</span>
+      </div>
+      <h3>《士兵突击》播出 20 年：经典剧集为何仍能持续“破圈”</h3>
+      <div class="meta">百度热搜 · 2026-12-26（热搜第 3 位，热度 7,714,563）</div>
+      <p class="summary">百度热搜 12 月 26 日话题“这部老剧 凭什么火了20年”指向 2006 年播出的电视剧《士兵突击》。热搜摘要称，该剧时隔二十年依旧热度不减、不断产出<a class="term" href="#g16" data-g="g16" title="查看释义：二创（二次创作）">二创</a>；没有流量明星、没有狗血剧情，演员提前进入军营集训打磨细节，凭“不抛弃 不放弃”的内核与真挚战友情，持续给观众力量、成为长久的情感陪伴。</p>
+      <div class="signal"><div class="blk-h">信号</div><ul><li>经典现实主义军旅剧的长尾生命力：不依赖明星阵容与强情节，以军营训练体验和人物群像立住可信度，二十年后仍能通过短视频二创进入新一代观众视野。</li><li>可跟踪的落点：纪念性重播与专题节目、主创访谈及平台二创生态。百度热搜摘要属平台聚合内容，具体收视与播放数据应以播出机构及第三方统计为准。</li></ul></div>
+      <div class="ext"><div class="blk-h">延伸 · 关联政策 / 事件 / 背景 / 影响</div><div class="ext-row"><span class="ek">作品信息</span><div class="ev">《士兵突击》2006 年播出，2026 年为播出 20 周年；“不抛弃 不放弃”是剧中广为流传的台词，也被热搜摘要概括为该剧的精神内核。</div></div><div class="ext-row"><span class="ek">传播现象</span><div class="ev">热搜摘要称该剧“时隔二十年依旧热度不减，不断产出二创”，并称其“持续给观众力量，成为长久的情感陪伴”。</div></div><div class="ext-row"><span class="ek">口径提示</span><div class="ev">以上依据百度热搜 12 月 26 日的聚合摘要，并非剧评或收视统计；二创规模、播放量等数据未在摘要中给出。</div></div><div class="ext-links">参考：<a href="https://www.baidu.com/s?wd=%E8%BF%99%E9%83%A8%E8%80%81%E5%89%A7+%E5%87%AD%E4%BB%80%E4%B9%88%E7%81%AB%E4%BA%8620%E5%B9%B4" target="_blank" rel="noopener">百度热搜：这部老剧 凭什么火了20年</a></div></div>
+      <div class="src"><span class="src-main">来源：<b>百度热搜</b><span class="tb tb-A" title="A 级来源">A</span><span class="src-org">百度</span></span><a href="https://www.baidu.com/s?wd=%E8%BF%99%E9%83%A8%E8%80%81%E5%89%A7+%E5%87%AD%E4%BB%80%E4%B9%88%E7%81%AB%E4%BA%8620%E5%B9%B4" target="_blank" rel="noopener">原文链接</a><span>抓取于 2026-12-26 18:32</span></div>
+    </article>
+      
+      <div class="brief">
+        <div class="b-top"><span class="b-tag">学术动态</span><b>中国社会科学报：促进<a class="term" href="#g17" data-g="g17" title="查看释义：人工智能考古">人工智能与考古学</a>交叉融合</b></div>
+        <p class="b-text">12 月 20 日，“人工智能时代考古学科高质量发展座谈会”在济南举行（山东大学考古学院主办），会上发布《人工智能考古导论》（网络版）。与会学者认为 AI 为复原古代社会、探究文明演进提供了新手段，但应坚持考古学学科主体性、研究可重复性与考古论证的可检验性。</p>
+        <div class="signal"><div class="blk-h">信号</div><ul><li>学界给 AI 考古划边界：以考古学问题为出发点，强调“可重复、可检验”，而不是用技术演示替代论证。</li><li>学科训练在变：数据科学、统计推断等基础训练被建议纳入考古学教育。</li></ul></div>
+        <div class="ext"><div class="blk-h">延伸 · 关联政策 / 事件 / 背景 / 影响</div><div class="ext-row"><span class="ek">概念</span><div class="ev">人工智能考古：用机器学习、计算机视觉等方法处理海量考古资料，从器物分类、遗址预测到文本释读，用于发现新关联、提出新问题。</div></div><div class="ext-row"><span class="ek">学者观点</span><div class="ev">李新伟（中国社科院学部委员）：AI 为复原古代社会、探究文明演进提供新手段；段天璟（吉林大学）：交叉融合关键在共同的问题意识与方法自觉；郎剑锋（山东大学）：AI 考古应以考古学问题为出发点，使专业判断在新技术条件下依然成立。</div></div></div>
+        <div class="b-meta">中国社会科学网-中国社会科学报 · 2026-12-23 · 记者张清俐、实习生张新怡（沿用上期） · 来源：<b>中国社会科学网</b><span class="tb tb-A" title="A 级来源">A</span> · <a href="https://www.cssn.cn/skgz/bwyc/202612/t20261223_6085818.shtml" target="_blank" rel="noopener">原文</a></div>
+      </div>
+      
+    </section>
+
+    <section class="sec" id="sci" data-cat="科技">
+      <div class="sec-head"><span class="sec-num">05</span><h2>科技</h2></div>
+      <p class="sec-src"><span class="s-label">板块来源</span><span class="schip">科技日报<span class="tb tb-A" title="A 级来源">A</span></span><span class="schip">光明日报<span class="tb tb-A" title="A 级来源">A</span></span><span class="schip">科普中国<span class="tb tb-A" title="A 级来源">A</span></span><span class="schip">学习强国<span class="tb tb-A" title="A 级来源">A</span></span></p>
+      
+    <article class="card" id="card-sci">
+      <div class="tags">
+        <span class="tag cat cat-sci">科技</span>
+        <span class="tag kind">行业模型 · 芯片设计</span>
+      </div>
+      <h3>北坡开源 Nex-IC 半导体模型，看好 <a class="term" href="#g18" data-g="g18" title="查看释义：AI for Chips">AI for Chips</a> 爆发</h3>
+      <div class="meta">量子位 · 2026-12-26 14:25（对话北坡 CEO 颜航）</div>
+      <p class="summary">上海创智学院联合北坡及多个半导体产业合作伙伴，发布并开源 Nex-IC、Nex-IC-Flash 半导体行业模型。北坡 CEO 颜航称，Nex-IC 在六项半导体工程评测中超越其他<a class="term" href="#g14" data-g="g14" title="查看释义：开放权重模型">开放权重模型</a>，多项达到或接近 Opus 5.5、GPT-6.1 Sol 等前沿闭源模型水平；智能体任务验证已覆盖除晶圆制造外的 11 个工程环节中的 9 个。他判断 2027 年 AI for Chips 会像 Vibe Coding 一样爆发，同时承认公开榜单与真实工程之间存在差距。</p>
+      <div class="signal"><div class="blk-h">信号</div><ul><li>覆盖环节的宽度是主要卖点：模拟 IC 设计、数字 IC 设计与验证、布局布线、计算光刻（OPC）及芯片测试（CP/FT）均在验证范围内，而非只切入单一工程点。</li><li>榜单与产线的差距被明确点出：颜航称部分公开榜单采用开源 EDA 软件评测，与工业界流片环境脱节；北坡自建的全链路基准上，前沿模型得分从约 80 分降至十几分。</li><li>行业侧旁证：报道提到 OpenAI 与博通自研推理芯片 Jalapeño 从初始设计到流片约 9 个月，三星引入 Claude 做定制化 SoC 验证使原需一个月以上的任务两天完成（企业内部评估，属媒体报道口径）。</li></ul></div>
+      <div class="ext"><div class="blk-h">延伸 · 关联政策 / 事件 / 背景 / 影响</div><div class="ext-row"><span class="ek">模型与团队</span><div class="ev">上海创智学院联合北坡及多个半导体产业合作伙伴发布并开源 Nex-IC 系列，含 Nex-IC 与 Nex-IC-Flash；北坡早期以“奇绩智峰”名义活动，专注大模型后训练与持续学习，曾参与上海创智学院 Nex 系列多款模型联合研发；颜航曾任上海人工智能实验室 InternLM 模型预训练负责人（据量子位报道）。</div></div><div class="ext-row"><span class="ek">基准进展</span><div class="ev">英伟达 2025 年 6 月发布真实工程级 Verilog 评测集 <a class="term" href="#g19" data-g="g19" title="查看释义：CVDP">CVDP</a>，当时 Claude 3.7 Sonnet 与 GPT-4.1 代码生成首次通过率为 34% 和 29%；八个月后 Claude 4 Sonnet 在规格转 RTL 任务达 49.49%，GPT-5 在代码调试升至 54.28%；接入智能体工作流后，基于 Claude 4 的系统在四项核心任务上全面突破 80%，规格转 RTL 达 89.74%（据量子位报道）。</div></div><div class="ext-row"><span class="ek">口径提示</span><div class="ev">Nex-IC 评测成绩与覆盖环节数来自发布方与媒体报道；“2027 年爆发”为受访者个人判断；自建基准的构成、样本与评分细节尚未公开，效果需第三方在工业流程中验证。</div></div><div class="ext-links">参考：<a href="https://www.qbitai.com/2026/12/519644.html" target="_blank" rel="noopener">量子位《“2027年AI+芯片会像Vibe Coding一样爆发” | 对话北坡》</a></div></div>
+      <div class="src"><span class="src-main">来源：<b>量子位</b><span class="tb tb-A" title="A 级来源">A</span><span class="src-org">量子位</span></span><a href="https://www.qbitai.com/2026/12/519644.html" target="_blank" rel="noopener">原文链接</a><span>抓取于 2026-12-26 18:32</span></div>
+    </article>
+      
+      <div class="brief">
+        <div class="b-top"><span class="b-tag">技术解构</span><b>GPT-6.3 Astra 视频压缩算法被逆向：两帧配对、按块比对</b></div>
+        <p class="b-text">量子位 12 月 26 日报道，南洋理工大学孵化的开源团队 LMMs-Lab 在没有模型权重与源码的情况下，通过构造视频、统计 Token 用量逆向出 GPT-6.3 Astra 的视频压缩机制：画面被切成 32×32 像素的格子，用<a class="term" href="#g20" data-g="g20" title="查看释义：结构相似性指数（SSIM）">结构相似性指数</a>（SSIM）比较相邻两帧，默认阈值 0.05 下差异不超过 5% 的格子复用旧表示；配对采取贪心策略、每次仅两帧一组。团队称 223 条实验记录的 Token 预测值与实际值完全一致，并发现关闭压缩后模型能正确数出画面中的红点。</p>
+        <div class="signal"><div class="blk-h">信号</div><ul><li>逆向结果说明多帧联合编码的收益取决于画面变化的空间分布：同样 256 个像素变化，集中在同一格子时 Token 少，均匀分散时几乎无法压缩。</li><li>口径提示：该结论来自独立团队的黑盒实验，OpenAI 未公开算法细节，实际实现以官方说明为准。</li></ul></div>
+        <div class="ext"><div class="blk-h">延伸 · 关联政策 / 事件 / 背景 / 影响</div><div class="ext-row"><span class="ek">关键数字</span><div class="ev">512×512 纯灰 8 帧视频，压缩开启时 1788 个视觉 Token、关闭时 3008 个，节省约 4 帧；纯灰画面节省率 40.6%，加入移动红色方块后为 39.7%（据量子位报道）。</div></div></div>
+        <div class="b-meta">量子位 · 2026-12-26 09:53 · 来源：<b>量子位</b><span class="tb tb-A" title="A 级来源">A</span> · <a href="https://www.qbitai.com/2026/12/519541.html" target="_blank" rel="noopener">原文</a></div>
+      </div>
+      <div class="brief">
+        <div class="b-top"><span class="b-tag">行业生态</span><b>卡帕西遭 Hermes 主创质疑，Anthropic 被曝限制员工参与开放研究</b></div>
+        <p class="b-text">量子位 12 月 25 日报道，Nous Research 联合创始人、Hermes Agent 主创 Teknium 在 X 上称，卡帕西入职 Anthropic 前一周仍在讨论用 nanoGPT 复现 Nous 的预训练研究，入职当天讨论停止；并称 Anthropic 内部限制员工支持或参与开放 AI 研究，举例称 Adam 优化器共同发明人 Durk Kingma 因在一篇开源论文署名险遭解雇。报道指出，相关说法未获 Kingma 本人或 Anthropic 证实，卡帕西也未公开回应。</p>
+        <div class="signal"><div class="blk-h">信号</div><ul><li>争议的焦点是开源与闭源公司之间的人才立场：Teknium 认为卡帕西从长期开源布道者转为限制开放研究公司的员工后，对社交平台变化的抱怨缺少说服力。</li><li>口径提示：上述说法来自 Teknium 个人帖文与量子位转述，Anthropic 与 Kingma 本人未公开确认，不宜作事实定论。</li></ul></div>
+        <div class="ext"><div class="blk-h">延伸 · 关联政策 / 事件 / 背景 / 影响</div><div class="ext-row"><span class="ek">背景</span><div class="ev">涉事论文 DeMo 是 Nous Research 后续 DisTrO 技术的技术基础，通过减少 GPU 间数据传输支持分散训练；论文脚注称 Kingma 的工作系加入 Anthropic 前以独立研究者身份完成（据量子位报道）。</div></div></div>
+        <div class="b-meta">量子位 · 2026-12-25 15:27 · 来源：<b>量子位</b><span class="tb tb-A" title="A 级来源">A</span> · <a href="https://www.qbitai.com/2026/12/519486.html" target="_blank" rel="noopener">原文</a></div>
+      </div>
+      
+    </section>
+
+    <section class="sec" id="hot" data-cat="热搜">
+      <div class="sec-head"><span class="sec-num">06</span><h2>热搜</h2></div>
+      <p class="sec-src"><span class="s-label">板块来源</span><span class="schip">百度热搜<span class="tb tb-A" title="A 级来源">A</span></span></p>
+      <div class="card watch">
+        <p class="mini-label" style="margin-bottom:4px">百度热搜榜 TOP 10 · 2026-12-26 18:32 抓取</p>
+        <div class="table-wrap"><table class="hot-table stack-table">
+      <thead><tr><th>热搜名称</th><th>热搜简要总结</th></tr></thead>
+      <tbody><tr><td data-label='热搜名称'><b>步履不停 民生为要</b></td><td data-label='热搜简要总结'>中国式现代化，民生为大。2026年，习近平总书记深入多地考察调研，始终关注民生冷暖。一句句暖心问候、一份份谆谆嘱托，定格下总书记对百姓的真挚情谊，彰显人民领袖深厚的为民情怀。</td></tr><tr><td data-label='热搜名称'><b>四川泸州市发生4.5级地震</b></td><td data-label='热搜简要总结'>据中国地震台网正式测定，12月26日16时58分在四川泸州市泸县发生4.5级地震，震源深度10公里，震中位于北纬29.08度，东经105.44度。</td></tr><tr><td data-label='热搜名称'><b>这部老剧 凭什么火了20年</b></td><td data-label='热搜简要总结'>《士兵突击》2006年播出，时隔二十年依旧热度不减，不断产出二创。该剧无流量明星、没有狗血剧情，演员提前军营集训，打磨细节，塑造出鲜活角色。凭着“不抛弃不放弃”的内核与真挚战友情，它持续给观众力量，成为长久的情感陪伴。</td></tr><tr><td data-label='热搜名称'><b>年终购物车有啥新变化</b></td><td data-label='热搜简要总结'>岁末年初，各地陆续推出跨年迎新消费季活动。今年前11个月，社会消费商品和服务零售总额同比增长2.5%，服务零售额增速快于商品零售。国家统计局指出，当前消费市场呈现向商品与服务并重、品质提升及线上线下融合转变的新变化，通讯器材、高能效家电等改</td></tr><tr><td data-label='热搜名称'><b>妈妈被孩子当众说丑崩溃流泪</b></td><td data-label='热搜简要总结'>12月25日，四川一妹妹当同学面说妈妈丑，致妈妈难过落泪。姐姐得知后心疼安慰妈妈，并哭着教育妹妹：“妈妈每天照顾我们才没时间打扮自己，你就这样报答妈妈吗？”随后妹妹意识到错误主动道歉，在姐姐陪伴下写下道歉信，并从自己小金库里拿出100元。</td></tr><tr><td data-label='热搜名称'><b>两名财经大V被查</b></td><td data-label='热搜简要总结'>广东证监局近日连续查处两名财经自媒体大V。微信公众号“贩财局”运营者范某兴、抖音账号“财经刘掌柜”运营者刘某艺，均因无证券投资咨询从业资格却仍提供有偿荐股服务，被出具警示函。两人通过公开平台引流、私域变现的手法被逐一曝光。</td></tr><tr><td data-label='热搜名称'><b>4架无人机抬棺 官方最新回应</b></td><td data-label='热搜简要总结'>12月25日，陕西汉中镇巴县委宣传部回应“4架无人机抬棺”事件。此前，因极端天气山路难行，白事主家选择无人机吊运棺木上山。官方核查确认，4位飞手资质齐全且提前报备，无违规操作。律师及专家表示，此举属功能性运输，不违背殡葬改革方向，但需守牢安</td></tr><tr><td data-label='热搜名称'><b>李雪琴和刘浩存同框被说一样瘦</b></td><td data-label='热搜简要总结'>12月25日，李雪琴与刘浩存在《美顺与长生》看片会同框生图流出，视觉上两人身形接近，网友感叹李雪琴变化好大。此前，李雪琴曾因减重成功并自曝切除胃息肉登上热搜，她坦言瘦身纯靠饿，劝告大众勿效仿。</td></tr><tr><td data-label='热搜名称'><b>一个综艺咋闹成这样了</b></td><td data-label='热搜简要总结'>近日，海底捞决定将午餐肉送往第三方送检。此前，金晨在开直播回应综艺争议时称“午餐肉好假”，不仅被指内涵他人，还引发了食品安全问题。该事件发酵最终导致海底捞做出送检决定。</td></tr><tr><td data-label='热搜名称'><b>金主爱从雪坡滑下 金正恩笑容灿烂</b></td><td data-label='热搜简要总结'>朝鲜三池渊市北胞胎山地区滑雪文娱休养地竣工典礼12月24日举行，朝鲜劳动党总书记、国务委员长金正恩携家人出席。朝中社发布的照片显示，金正恩当天参观了滑雪运动。女儿金主爱身穿长款大衣，从雪坡上飒爽滑下，金正恩笑容灿烂。</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="print-gloss" aria-hidden="true">
+      <h2>名词与要点释义（附）</h2>
+      <section class="gbox" data-cat="政治"><h3>政治 · 2 条</h3><div class="gitem" data-g="g01"><div class="g-term">民主生活会</div><div class="g-def">党内政治生活的重要制度，党员领导干部围绕主题开展自我检视、党性分析，进行批评和自我批评。2026 年 12 月 24 日至 25 日中共中央政治局召开民主生活会，习近平主持会议并发表重要讲话。</div><div class="g-src">出处：中国政府网 / 新华社（2026-12-25）</div></div><div class="gitem" data-g="g02"><div class="g-term">“十五五”规划</div><div class="g-def">国民经济和社会发展第十五个五年规划（2026—2030 年）。2026 年实现“十五五”良好开局；中央经济工作会议要求一体贯通落实年度计划、五年规划和长期战略，加快推进“十五五”规划 109 项重大工程项目和“六张网”建设。</div><div class="g-src">出处：中国政府网 / 财政部（2026-12-25/26）</div></div></section><section class="gbox" data-cat="经济"><h3>经济 · 4 条</h3><div class="gitem" data-g="g03"><div class="g-term">零基预算改革</div><div class="g-def">不再以上一年度预算为基数、而以项目必要性和绩效为依据编制预算的改革。全国财政工作会议提到 2026 年推动中央部门零基预算改革试点扩围，2027 年继续纵深推进财政科学管理。</div><div class="g-src">出处：财政部（2026-12-25）</div></div><div class="gitem" data-g="g04"><div class="g-term">财政金融协同促内需政策</div><div class="g-def">财政政策与金融政策协同发力的扩内需举措。2026 年财政部创设并优化实施该政策，2027 年要求继续优化实施并加强财政金融协同、放大财政资金乘数效应。</div><div class="g-src">出处：财政部（2026-12-25）</div></div><div class="gitem" data-g="g05"><div class="g-term">置换债券</div><div class="g-def">地方政府用于置换存量隐性债务的政府债券。全国财政工作会议披露，6 万亿元置换债券额度已基本发行完毕，平均利率下降超 2.5 个百分点。</div><div class="g-src">出处：财政部（2026-12-25）</div></div><div class="gitem" data-g="g06"><div class="g-term">“法治护航民营经济”行动</div><div class="g-def">国家发展改革委、最高人民法院等七部门联合实施的行动，出台 30 项举措落实民营经济促进法，聚焦保障公平竞争、规范涉企执法、依法保护合法权益、完善投融资支持等七个方面。</div><div class="g-src">出处：中国政府网 / 央视网（2026-12-25）</div></div></section><section class="gbox" data-cat="AI·开发"><h3>AI·开发 · 9 条</h3><div class="gitem" data-g="g07"><div class="g-term">Computer Use Agent（CUA）</div><div class="g-def">能自主操作电脑的智能体：通过读取屏幕截图、移动鼠标、输入文字等完成长程任务。DeepSeek 于 12 月 14 日强化 CUA 能力，11 天后又开放图片搜索 API，为 Agent 补充通过图像获取外部信息的手段。</div><div class="g-src">出处：量子位（2026-12-26）</div></div><div class="gitem" data-g="g08"><div class="g-term">Search API 图片搜索</div><div class="g-def">DeepSeek 自研搜索引擎驱动的搜索接口于 2026 年 12 月 25 日新增的能力，支持以文搜图、以图搜图与指定局部区域搜图，每 1000 次成功请求 5 元，单次最多返回 50 条结果。</div><div class="g-src">出处：量子位（2026-12-26）</div></div><div class="gitem" data-g="g09"><div class="g-term">强化学习沙箱</div><div class="g-def">大模型后训练阶段供模型反复试错的隔离虚拟环境，模型可在其中编写代码、运行程序、操作浏览器并根据结果调整策略。沙箱就绪速度会影响 GPU 利用率，腾讯云称其 Agent Runtime 已支持单日峰值超千万个沙箱。</div><div class="g-src">出处：量子位（2026-12-25）</div></div><div class="gitem" data-g="g10"><div class="g-term">快照分叉</div><div class="g-def">把任务执行中途的环境状态保存为快照并复制多份，让模型从同一节点并行探索不同解法。腾讯云为 MiniMax 提供的该功能可将第 79 步结束时的环境复制多份，避免重复执行前面步骤。</div><div class="g-src">出处：量子位（2026-12-25）</div></div><div class="gitem" data-g="g11"><div class="g-term">RSI（递归自我改进）</div><div class="g-def">Recursive Self-Improvement，递归自我改进，指系统以自身执行轨迹与反馈为输入，持续提出改进并验证效果。openJiuwen 的 RSI 原生 AgentOS 以轨迹诊断为入口，为每轮改进提供归因依据。</div><div class="g-src">出处：量子位（2026-12-26）</div></div><div class="gitem" data-g="g12"><div class="g-term">轨迹诊断</div><div class="g-def">对智能体长任务执行记录进行回查分析的方法。openJiuwen 将其拆为轨迹摘要、任务解析、诊断分析、归因分析四个阶段，输出带证据的故障定位与改进建议，并沉淀为 Skill 更新。</div><div class="g-src">出处：量子位（2026-12-26）</div></div><div class="gitem" data-g="g13"><div class="g-term">Reward Engine（奖励引擎）</div><div class="g-def">openJiuwen 团队在轨迹诊断中提出的评估组件：把用户硬性要求列为检查项，为交付质量各维度制定评分细则，并依据证据逐项判定、按固定规则汇总得分。</div><div class="g-src">出处：量子位（2026-12-26）</div></div><div class="gitem" data-g="g14"><div class="g-term">开放权重模型</div><div class="g-def">把训练好的模型参数权重公开发布的模型，与仅开放 API 调用的闭源模型相对。北坡称 Nex-IC 在六项半导体工程评测中超越其他开放权重模型，多项接近前沿闭源模型水平。</div><div class="g-src">出处：量子位（2026-12-26）</div></div><div class="gitem" data-g="g15"><div class="g-term">Harness（智能体执行框架）</div><div class="g-def">驱动模型调用工具、执行任务的软件框架。腾讯云把任务环境与 Harness 拆分、独立构建镜像，使需维护的镜像数量从 M×N 份降为 M+N 份。</div><div class="g-src">出处：量子位（2026-12-25）</div></div></section><section class="gbox" data-cat="人文社科"><h3>人文社科 · 2 条</h3><div class="gitem" data-g="g16"><div class="g-term">二创（二次创作）</div><div class="g-def">基于原有影视、动漫、游戏等作品进行的再创作，常见形式包括剪辑、解说、混剪与同人作品。百度热搜称《士兵突击》播出二十年后仍不断产出二创，是经典剧集保持热度的方式之一。</div><div class="g-src">出处：百度热搜（2026-12-26）</div></div><div class="gitem" data-g="g17"><div class="g-term">人工智能考古</div><div class="g-def">用机器学习、计算机视觉、自然语言处理等方法处理考古资料的研究方向，覆盖器物分类、遗址预测与文本释读等；学界强调以考古学问题为出发点，坚持研究的可重复性与考古论证的可检验性。</div><div class="g-src">出处：中国社会科学报（2026-12-23）</div></div></section><section class="gbox" data-cat="科技"><h3>科技 · 3 条</h3><div class="gitem" data-g="g18"><div class="g-term">AI for Chips</div><div class="g-def">将人工智能用于芯片设计、验证、布局布线与测试等工程环节的方向。北坡 CEO 颜航判断 2027 年 AI for Chips 会像 Vibe Coding 一样爆发，同时指出公开榜单与真实工程之间存在差距。</div><div class="g-src">出处：量子位（2026-12-26）</div></div><div class="gitem" data-g="g19"><div class="g-term">CVDP</div><div class="g-def">英伟达 2025 年 6 月发布的真实工程级 Verilog 评测集，用于衡量模型在芯片设计代码生成与调试等任务上的能力。报道引用其数据：Claude 4 Sonnet 规格转 RTL 任务单轮通过率 49.49%，接入智能体工作流后可达 89.74%。</div><div class="g-src">出处：量子位（2026-12-26）</div></div><div class="gitem" data-g="g20"><div class="g-term">结构相似性指数（SSIM）</div><div class="g-def">衡量两幅图像相似程度的经典指标，综合亮度、对比度与结构信息打分。LMMs-Lab 逆向发现 GPT-6.3 Astra 以 SSIM 比较相邻两帧的 32×32 像素块，默认阈值 0.05 下差异不超过 5% 即复用旧表示。</div><div class="g-src">出处：量子位（2026-12-26）</div></div></section>
+    </section>
+
+    <footer class="footer">
+      <div class="colophon"><span>每日要闻 · 第 003 期 · 生成于 2026-12-26 18:32</span></div>
+    </footer>
+  </main>
+
+  <aside class="glossary-col" aria-label="名词与要点释义">
+    <div class="g-head">
+      <h2>名词与要点释义</h2>
+      <p>共 20 条 · 点击正文术语标记可查看</p>
+    </div>
+    <section class="gbox" data-cat="政治"><h3>政治 · 2 条</h3><div class="gitem" data-g="g01" id="g01"><div class="g-term">民主生活会</div><div class="g-def">党内政治生活的重要制度，党员领导干部围绕主题开展自我检视、党性分析，进行批评和自我批评。2026 年 12 月 24 日至 25 日中共中央政治局召开民主生活会，习近平主持会议并发表重要讲话。</div><div class="g-src">出处：中国政府网 / 新华社（2026-12-25）</div></div><div class="gitem" data-g="g02" id="g02"><div class="g-term">“十五五”规划</div><div class="g-def">国民经济和社会发展第十五个五年规划（2026—2030 年）。2026 年实现“十五五”良好开局；中央经济工作会议要求一体贯通落实年度计划、五年规划和长期战略，加快推进“十五五”规划 109 项重大工程项目和“六张网”建设。</div><div class="g-src">出处：中国政府网 / 财政部（2026-12-25/26）</div></div></section><section class="gbox" data-cat="经济"><h3>经济 · 4 条</h3><div class="gitem" data-g="g03" id="g03"><div class="g-term">零基预算改革</div><div class="g-def">不再以上一年度预算为基数、而以项目必要性和绩效为依据编制预算的改革。全国财政工作会议提到 2026 年推动中央部门零基预算改革试点扩围，2027 年继续纵深推进财政科学管理。</div><div class="g-src">出处：财政部（2026-12-25）</div></div><div class="gitem" data-g="g04" id="g04"><div class="g-term">财政金融协同促内需政策</div><div class="g-def">财政政策与金融政策协同发力的扩内需举措。2026 年财政部创设并优化实施该政策，2027 年要求继续优化实施并加强财政金融协同、放大财政资金乘数效应。</div><div class="g-src">出处：财政部（2026-12-25）</div></div><div class="gitem" data-g="g05" id="g05"><div class="g-term">置换债券</div><div class="g-def">地方政府用于置换存量隐性债务的政府债券。全国财政工作会议披露，6 万亿元置换债券额度已基本发行完毕，平均利率下降超 2.5 个百分点。</div><div class="g-src">出处：财政部（2026-12-25）</div></div><div class="gitem" data-g="g06" id="g06"><div class="g-term">“法治护航民营经济”行动</div><div class="g-def">国家发展改革委、最高人民法院等七部门联合实施的行动，出台 30 项举措落实民营经济促进法，聚焦保障公平竞争、规范涉企执法、依法保护合法权益、完善投融资支持等七个方面。</div><div class="g-src">出处：中国政府网 / 央视网（2026-12-25）</div></div></section><section class="gbox" data-cat="AI·开发"><h3>AI·开发 · 9 条</h3><div class="gitem" data-g="g07" id="g07"><div class="g-term">Computer Use Agent（CUA）</div><div class="g-def">能自主操作电脑的智能体：通过读取屏幕截图、移动鼠标、输入文字等完成长程任务。DeepSeek 于 12 月 14 日强化 CUA 能力，11 天后又开放图片搜索 API，为 Agent 补充通过图像获取外部信息的手段。</div><div class="g-src">出处：量子位（2026-12-26）</div></div><div class="gitem" data-g="g08" id="g08"><div class="g-term">Search API 图片搜索</div><div class="g-def">DeepSeek 自研搜索引擎驱动的搜索接口于 2026 年 12 月 25 日新增的能力，支持以文搜图、以图搜图与指定局部区域搜图，每 1000 次成功请求 5 元，单次最多返回 50 条结果。</div><div class="g-src">出处：量子位（2026-12-26）</div></div><div class="gitem" data-g="g09" id="g09"><div class="g-term">强化学习沙箱</div><div class="g-def">大模型后训练阶段供模型反复试错的隔离虚拟环境，模型可在其中编写代码、运行程序、操作浏览器并根据结果调整策略。沙箱就绪速度会影响 GPU 利用率，腾讯云称其 Agent Runtime 已支持单日峰值超千万个沙箱。</div><div class="g-src">出处：量子位（2026-12-25）</div></div><div class="gitem" data-g="g10" id="g10"><div class="g-term">快照分叉</div><div class="g-def">把任务执行中途的环境状态保存为快照并复制多份，让模型从同一节点并行探索不同解法。腾讯云为 MiniMax 提供的该功能可将第 79 步结束时的环境复制多份，避免重复执行前面步骤。</div><div class="g-src">出处：量子位（2026-12-25）</div></div><div class="gitem" data-g="g11" id="g11"><div class="g-term">RSI（递归自我改进）</div><div class="g-def">Recursive Self-Improvement，递归自我改进，指系统以自身执行轨迹与反馈为输入，持续提出改进并验证效果。openJiuwen 的 RSI 原生 AgentOS 以轨迹诊断为入口，为每轮改进提供归因依据。</div><div class="g-src">出处：量子位（2026-12-26）</div></div><div class="gitem" data-g="g12" id="g12"><div class="g-term">轨迹诊断</div><div class="g-def">对智能体长任务执行记录进行回查分析的方法。openJiuwen 将其拆为轨迹摘要、任务解析、诊断分析、归因分析四个阶段，输出带证据的故障定位与改进建议，并沉淀为 Skill 更新。</div><div class="g-src">出处：量子位（2026-12-26）</div></div><div class="gitem" data-g="g13" id="g13"><div class="g-term">Reward Engine（奖励引擎）</div><div class="g-def">openJiuwen 团队在轨迹诊断中提出的评估组件：把用户硬性要求列为检查项，为交付质量各维度制定评分细则，并依据证据逐项判定、按固定规则汇总得分。</div><div class="g-src">出处：量子位（2026-12-26）</div></div><div class="gitem" data-g="g14" id="g14"><div class="g-term">开放权重模型</div><div class="g-def">把训练好的模型参数权重公开发布的模型，与仅开放 API 调用的闭源模型相对。北坡称 Nex-IC 在六项半导体工程评测中超越其他开放权重模型，多项接近前沿闭源模型水平。</div><div class="g-src">出处：量子位（2026-12-26）</div></div><div class="gitem" data-g="g15" id="g15"><div class="g-term">Harness（智能体执行框架）</div><div class="g-def">驱动模型调用工具、执行任务的软件框架。腾讯云把任务环境与 Harness 拆分、独立构建镜像，使需维护的镜像数量从 M×N 份降为 M+N 份。</div><div class="g-src">出处：量子位（2026-12-25）</div></div></section><section class="gbox" data-cat="人文社科"><h3>人文社科 · 2 条</h3><div class="gitem" data-g="g16" id="g16"><div class="g-term">二创（二次创作）</div><div class="g-def">基于原有影视、动漫、游戏等作品进行的再创作，常见形式包括剪辑、解说、混剪与同人作品。百度热搜称《士兵突击》播出二十年后仍不断产出二创，是经典剧集保持热度的方式之一。</div><div class="g-src">出处：百度热搜（2026-12-26）</div></div><div class="gitem" data-g="g17" id="g17"><div class="g-term">人工智能考古</div><div class="g-def">用机器学习、计算机视觉、自然语言处理等方法处理考古资料的研究方向，覆盖器物分类、遗址预测与文本释读等；学界强调以考古学问题为出发点，坚持研究的可重复性与考古论证的可检验性。</div><div class="g-src">出处：中国社会科学报（2026-12-23）</div></div></section><section class="gbox" data-cat="科技"><h3>科技 · 3 条</h3><div class="gitem" data-g="g18" id="g18"><div class="g-term">AI for Chips</div><div class="g-def">将人工智能用于芯片设计、验证、布局布线与测试等工程环节的方向。北坡 CEO 颜航判断 2027 年 AI for Chips 会像 Vibe Coding 一样爆发，同时指出公开榜单与真实工程之间存在差距。</div><div class="g-src">出处：量子位（2026-12-26）</div></div><div class="gitem" data-g="g19" id="g19"><div class="g-term">CVDP</div><div class="g-def">英伟达 2025 年 6 月发布的真实工程级 Verilog 评测集，用于衡量模型在芯片设计代码生成与调试等任务上的能力。报道引用其数据：Claude 4 Sonnet 规格转 RTL 任务单轮通过率 49.49%，接入智能体工作流后可达 89.74%。</div><div class="g-src">出处：量子位（2026-12-26）</div></div><div class="gitem" data-g="g20" id="g20"><div class="g-term">结构相似性指数（SSIM）</div><div class="g-def">衡量两幅图像相似程度的经典指标，综合亮度、对比度与结构信息打分。LMMs-Lab 逆向发现 GPT-6.3 Astra 以 SSIM 比较相邻两帧的 32×32 像素块，默认阈值 0.05 下差异不超过 5% 即复用旧表示。</div><div class="g-src">出处：量子位（2026-12-26）</div></div></section>
+  </aside>
+</div>
+<div class="term-pop" id="term-pop" role="dialog" aria-modal="true" aria-labelledby="tp-term" hidden>
+  <div class="tp-backdrop" data-tp-close="1"></div>
+  <div class="tp-box" role="document">
+    <button class="tp-close" type="button" data-tp-close="1" aria-label="关闭释义">&times;</button>
+    <div class="tp-cat" id="tp-cat"></div>
+    <h3 class="tp-term" id="tp-term"></h3>
+    <p class="tp-def" id="tp-def"></p>
+    <p class="tp-src" id="tp-src"></p>
+  </div>
+</div>
+<script>
+(function(){
+  var p=document.getElementById('btn-print');
+  if(p){p.addEventListener('click',function(){window.print();});}
+  var c=document.getElementById('btn-copy');
+  function fallback(txt,btn){
+    var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.left='-9999px';
+    document.body.appendChild(ta);ta.select();try{document.execCommand('copy');btn.textContent='已复制正文';}catch(e){btn.textContent='复制失败';}
+    document.body.removeChild(ta);setTimeout(function(){btn.textContent='复制正文';},1600);
+  }
+  if(c){c.addEventListener('click',function(){
+    var el=document.querySelector('.sheet');
+    var txt=el?el.innerText:'';
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){
+        var o='复制正文';c.textContent='已复制正文';setTimeout(function(){c.textContent=o;},1600);
+      },function(){fallback(txt,c);});
+    }else{fallback(txt,c);}
+  });}
+
+  /* ---------- 板块筛选：目录 / 正文联动 ---------- */
+  var fbtns=[].slice.call(document.querySelectorAll('.fbtn'));
+  var secs=[].slice.call(document.querySelectorAll('section.sec[data-cat]'));
+  var tocItems=[].slice.call(document.querySelectorAll('.toc li[data-cat]'));
+  var status=document.getElementById('fstatus');
+  var CAT_WORD={'政治':'政治','经济':'经济','AI·开发':'AI·开发','人文社科':'人文社科','科技':'科技','热搜':'热搜'};
+  function applyFilter(f){
+    fbtns.forEach(function(b){
+      var on=b.getAttribute('data-filter')===f;
+      b.classList.toggle('active',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var shown=0;
+    secs.forEach(function(s){
+      var show=(f==='all'||s.getAttribute('data-cat')===f);
+      s.hidden=!show; if(show){shown++;}
+    });
+    tocItems.forEach(function(li){
+      var cat=li.getAttribute('data-cat');
+      li.hidden=!(f==='all'||cat===f);
+    });
+    if(status){status.textContent=(f==='all')?'显示全部 '+shown+' 个板块':('仅显示「'+(CAT_WORD[f]||f)+'」板块 · 点“全部”恢复');}
+    var act=document.querySelector('.toc a.active');
+    if(act){var li=act.parentNode;if(li&&li.hidden){links.forEach(function(a){a.classList.remove('active');});}}
+  }
+  fbtns.forEach(function(b){b.addEventListener('click',function(){applyFilter(b.getAttribute('data-filter'));});});
+
+  /* ---------- 目录与滚动高亮 ---------- */
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  function setActive(id){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}
+  links.forEach(function(a){
+    a.addEventListener('click',function(){
+      var id=a.getAttribute('href').slice(1);
+      var target=document.getElementById(id);
+      if(target&&target.hidden){applyFilter('all');}
+    });
+  });
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting&&!e.target.hidden){setActive(e.target.id);} });
+    },{rootMargin:'-8% 0px -78% 0px',threshold:0});
+    document.querySelectorAll('section.sec[id]').forEach(function(s){obs.observe(s);});
+  }
+  setActive('pol');
+
+  /* ---------- 术语标记：桌面端定位右栏；手机端弹出释义浮层 ---------- */
+  var glinks=[].slice.call(document.querySelectorAll('a.term[data-g]'));
+  var flashTimer=null, flashEl=null;
+  var pop=document.getElementById('term-pop');
+  var tpCat=document.getElementById('tp-cat'), tpTerm=document.getElementById('tp-term');
+  var tpDef=document.getElementById('tp-def'), tpSrc=document.getElementById('tp-src');
+  var mqSmall=window.matchMedia?window.matchMedia('(max-width:720px)'):null;
+  function isMobile(){return mqSmall?mqSmall.matches:(window.innerWidth<=720);}
+  function jump(g){
+    var el=document.querySelector('.glossary-col .gitem[data-g="'+g+'"]');
+    if(!el){return;}
+    if(flashEl){flashEl.classList.remove('flash');}
+    el.classList.add('flash'); flashEl=el;
+    var box=el.closest?el.closest('.glossary-col'):null;
+    var handled=false;
+    if(box){
+      var cs=window.getComputedStyle(box);
+      if(/(auto|scroll)/.test(cs.overflowY)&&box.scrollHeight>box.clientHeight+2){
+        var er=el.getBoundingClientRect(), br=box.getBoundingClientRect();
+        var top=box.scrollTop+(er.top-br.top)-(box.clientHeight-er.height)/2;
+        box.scrollTop=Math.max(0,top);
+        handled=true;
+      }
+    }
+    if(!handled){
+      var r=el.getBoundingClientRect();
+      var y=window.pageYOffset+r.top-(window.innerHeight-r.height)/2;
+      window.scrollTo(0,Math.max(0,y));
+    }
+    if(flashTimer){clearTimeout(flashTimer);}
+    flashTimer=setTimeout(function(){ if(flashEl){flashEl.classList.remove('flash');flashEl=null;} },2600);
+  }
+  var lastFocus=null;
+  function openPop(g){
+    var src=document.querySelector('.glossary-col .gitem[data-g="'+g+'"]');
+    if(!src||!pop){jump(g);return;}
+    var box=src.parentNode;
+    while(box&&!(box.getAttribute&&box.getAttribute('data-cat'))){box=box.parentNode;}
+    var t=src.querySelector('.g-term'), d=src.querySelector('.g-def'), sc=src.querySelector('.g-src');
+    tpCat.textContent=(box&&box.getAttribute('data-cat'))||'名词释义';
+    tpTerm.textContent=t?t.textContent:'';
+    tpDef.textContent=d?d.textContent:'';
+    tpSrc.textContent=sc?sc.textContent:'';
+    lastFocus=document.activeElement;
+    pop.hidden=false;
+    document.body.classList.add('pop-open');
+    var btn=pop.querySelector('.tp-close'); if(btn){btn.focus();}
+  }
+  function closePop(){
+    if(!pop||pop.hidden){return;}
+    pop.hidden=true;
+    document.body.classList.remove('pop-open');
+    if(lastFocus&&lastFocus.focus){try{lastFocus.focus();}catch(e){}}
+    lastFocus=null;
+  }
+  if(pop){
+    pop.addEventListener('click',function(ev){
+      var t=ev.target;
+      if(t&&t.getAttribute&&t.getAttribute('data-tp-close')){closePop();}
+    });
+  }
+  document.addEventListener('keydown',function(ev){
+    if((ev.key==='Escape'||ev.keyCode===27)&&pop&&!pop.hidden){closePop();}
+  });
+  if(mqSmall){
+    var onMq=function(){ if(!mqSmall.matches){closePop();} };
+    if(mqSmall.addEventListener){mqSmall.addEventListener('change',onMq);}else if(mqSmall.addListener){mqSmall.addListener(onMq);}
+  }
+  glinks.forEach(function(a){
+    a.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var g=a.getAttribute('data-g');
+      if(isMobile()){openPop(g);return;}
+      jump(g);
+      try{ if(history.replaceState){history.replaceState(null,'','#'+g);} }catch(e){}
+    });
+  });
+  if(location.hash&&/^#g\d+$/.test(location.hash)){
+    setTimeout(function(){
+      var g=location.hash.slice(1);
+      if(isMobile()){openPop(g);}else{jump(g);}
+    },120);
+  }
+})();
+</script>
+</body>
+</html>
