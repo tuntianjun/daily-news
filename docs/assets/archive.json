@@ -2,16 +2,254 @@
  "schema": 1,
  "site": "每日要闻",
  "title": "每日要闻 · 往期归档",
- "generated_at": "2026-12-27 09:18",
- "latest": "2026-12-27",
- "count": 4,
+ "generated_at": "2026-12-28 11:33",
+ "latest": "2026-12-28",
+ "count": 5,
  "dates": [
+  "2026-12-28",
   "2026-12-27",
   "2026-12-26",
   "2026-12-25",
   "2026-12-24"
  ],
  "issues": [
+  {
+   "date": "2026-12-28",
+   "date_long": "2026 年 12 月 28 日 · 星期一",
+   "weekday": "星期一",
+   "issue_no": "第 005 期",
+   "month": "2026-12",
+   "year": "2026",
+   "url": "issues/2026-12-28.html",
+   "md": "md/2026-12-28.md",
+   "issue_json": "data/2026-12-28/issue.json",
+   "raw_json": "data/2026-12-28/raw.json",
+   "meta_json": "data/2026-12-28/meta.json",
+   "revision": 1,
+   "generated_at": "2026-12-28 11:33",
+   "archived_at": "2026-12-28 11:33",
+   "stats": {
+    "cards": 5,
+    "briefs": 7,
+    "obs": 3,
+    "pbc": 0,
+    "terms": 20,
+    "hot": 10,
+    "trending": 9,
+    "sources": 7,
+    "sections": 6
+   },
+   "sections": [
+    {
+     "key": "pol",
+     "name": "政治",
+     "leads": [
+      "总书记的人民情怀：促进民营经济健康发展"
+     ],
+     "items": [
+      {
+       "kind": "权威述评 · 民营经济",
+       "type": "card",
+       "title": "总书记的人民情怀：促进民营经济健康发展"
+      },
+      {
+       "kind": "权威述评",
+       "type": "brief",
+       "title": "新华社述评之三：引领创新 为世界经济开辟更广阔发展空间"
+      }
+     ]
+    },
+    {
+     "key": "eco",
+     "name": "经济",
+     "leads": [
+      "全国建成 700 多个美丽河湖，2030 年建成率将达 65%"
+     ],
+     "items": [
+      {
+       "kind": "生态治理 · 数据发布",
+       "type": "card",
+       "title": "全国建成 700 多个美丽河湖，2030 年建成率将达 65%"
+      },
+      {
+       "kind": "消费观察",
+       "type": "brief",
+       "title": "“一片雪花撬动万亿产业”：冰雪旅游持续升温"
+      }
+     ]
+    },
+    {
+     "key": "aidev",
+     "name": "AI·开发",
+     "leads": [
+      "翁家翌：237 行纯代码在 ImageNet 上击败 AlexNet"
+     ],
+     "items": [
+      {
+       "kind": "研究实验 · 启发式学习",
+       "type": "card",
+       "title": "翁家翌：237 行纯代码在 ImageNet 上击败 AlexNet"
+      },
+      {
+       "kind": "观察 · AI 编程范式",
+       "type": "obs",
+       "title": "Claude Code 之父：多 Agent 没涌现，好框架都在删 Harness"
+      },
+      {
+       "kind": "观察 · 企业 AI 成本（厂商内容）",
+       "type": "obs",
+       "title": "腾讯云发布 Token 治理指南：20% 任务吃掉 80% 预算"
+      },
+      {
+       "kind": "观察 · 社区热度",
+       "type": "hn",
+       "title": "Hacker News 今日：批评前沿实验室“收梯子”居首"
+      }
+     ]
+    },
+    {
+     "key": "hum",
+     "name": "人文社科",
+     "leads": [
+      "《繁花》开播三周年：胡歌唐嫣发文缅怀游本昌"
+     ],
+     "items": [
+      {
+       "kind": "文化记忆 · 影视",
+       "type": "card",
+       "title": "《繁花》开播三周年：胡歌唐嫣发文缅怀游本昌"
+      },
+      {
+       "kind": "消费观察",
+       "type": "brief",
+       "title": "上海一水果店 6 个苹果 2178 元？店方称含稀缺品种"
+      },
+      {
+       "kind": "健康提示",
+       "type": "brief",
+       "title": "央视科普“碎片化睡眠”：持续 3 个月以上有 4 大隐患"
+      }
+     ]
+    },
+    {
+     "key": "sci",
+     "name": "科技",
+     "leads": [
+      "OpenAI 宣称完整证明强 BSD 猜想：8 篇论文、2478 页"
+     ],
+     "items": [
+      {
+       "kind": "基础科学 · AI for Math",
+       "type": "card",
+       "title": "OpenAI 宣称完整证明强 BSD 猜想：8 篇论文、2478 页"
+      },
+      {
+       "kind": "数据洞察",
+       "type": "brief",
+       "title": "Epoch AI：英伟达 AI 芯片占用全球 6–9% 的 EUV 产能"
+      },
+      {
+       "kind": "密码安全",
+       "type": "brief",
+       "title": "清华团队发表 SHA-512 新碰撞攻击：37、38 步实现实用攻击"
+      },
+      {
+       "kind": "AI for Science",
+       "type": "brief",
+       "title": "央视《AI 创造力之夜》：国产 AI 参与电解液筛选与方程求解"
+      }
+     ]
+    }
+   ],
+   "hot": [
+    "我将无我 不负人民",
+    "特朗普：所有人都视台湾为中国一部分",
+    "海南省省长：必须查清谁在通风报信",
+    "一片雪花撬动万亿产业",
+    "水果店6个苹果2178元？店方：有玫瑰味",
+    "陕西一高中男教师坠楼身亡",
+    "床单换洗别凭感觉",
+    "胡歌唐嫣发文缅怀游本昌",
+    "特朗普披露拒签芯片管制法案原因",
+    "合肥外卖站18起事故致2死"
+   ],
+   "trending": [
+    {
+     "repo": "Thysrael/Horizon",
+     "delta": "+1,579",
+     "total": "21,368",
+     "lang": "Python"
+    },
+    {
+     "repo": "0x0funky/agent-sprite-forge",
+     "delta": "+770",
+     "total": "9,302",
+     "lang": "Python"
+    },
+    {
+     "repo": "Panniantong/Agent-Reach",
+     "delta": "+1,913",
+     "total": "127,079",
+     "lang": "Python"
+    },
+    {
+     "repo": "sergebulaev/linkedin-skills",
+     "delta": "+675",
+     "total": "8,178",
+     "lang": "Python"
+    },
+    {
+     "repo": "google/or-tools",
+     "delta": "+649",
+     "total": "16,060",
+     "lang": "C++"
+    },
+    {
+     "repo": "opendatalab/MinerU",
+     "delta": "+963",
+     "total": "87,378",
+     "lang": "Python"
+    },
+    {
+     "repo": "google-gemini/demolab",
+     "delta": "+504",
+     "total": "11,395",
+     "lang": "JavaScript"
+    },
+    {
+     "repo": "openai/whisper",
+     "delta": "+204",
+     "total": "116,406",
+     "lang": "Python"
+    },
+    {
+     "repo": "yushui2022/Moltskin-Browser",
+     "delta": "+227",
+     "total": "1,288",
+     "lang": "Python"
+    }
+   ],
+   "raw": {
+    "fetched_at": "2026-12-28T11:32:43",
+    "hot": 10,
+    "trending": 9,
+    "trending_mode": "trending",
+    "trending_note": "",
+    "hn": 6,
+    "gov": 10,
+    "mof": 10,
+    "rss": 8,
+    "rss_feeds": [
+     "量子位"
+    ],
+    "errors": [
+     "rss[机器之心]: ParseError: not well-formed (invalid token): line 7, column 82",
+     "rss[科技日报]: HTTPError: 404 Client Error: Not Found for url: https://www.stdaily.com/web/rss.xml",
+     "rss[光明日报]: HTTPError: 404 Client Error: Not Found for url: https://news.gmw.cn/rss.xml"
+    ]
+   },
+   "history": []
+  },
   {
    "date": "2026-12-27",
    "date_long": "2026 年 12 月 27 日 · 星期日",

@@ -1,0 +1,67 @@
+{
+ "date": "2026-12-28",
+ "issue_no": "第 005 期",
+ "date_long": "2026 年 12 月 28 日 · 星期一",
+ "weekday": "星期一",
+ "generated_at": "2026-12-28 11:33",
+ "archived_at": "2026-12-28 11:33",
+ "revision": 1,
+ "snapshot": {
+  "issue_sha256": "3b1a450ad0b68961be9b5194d9d0d99c02b3cbfdfd5eead16f5fb8f9b0226245",
+  "raw_sha256": "61cea9e88841fb051be7d41118a48e0d3d4042428a8d7edd6cd3aa9e39a26ec9",
+  "issue_bytes": 28602,
+  "raw_bytes": 16459
+ },
+ "stats": {
+  "cards": 5,
+  "briefs": 7,
+  "obs": 3,
+  "pbc": 0,
+  "terms": 20,
+  "hot": 10,
+  "trending": 9,
+  "sources": 7,
+  "sections": 6
+ },
+ "terms_source": "issue",
+ "sources": [
+  "中国政府网",
+  "人民日报",
+  "央视新闻",
+  "量子位",
+  "百度热搜",
+  "Hacker News",
+  "新华社"
+ ],
+ "raw": {
+  "fetched_at": "2026-12-28T11:32:43",
+  "hot": 10,
+  "trending": 9,
+  "trending_mode": "trending",
+  "trending_note": "",
+  "hn": 6,
+  "gov": 10,
+  "mof": 10,
+  "rss": 8,
+  "rss_feeds": [
+   "量子位"
+  ],
+  "errors": [
+   "rss[机器之心]: ParseError: not well-formed (invalid token): line 7, column 82",
+   "rss[科技日报]: HTTPError: 404 Client Error: Not Found for url: https://www.stdaily.com/web/rss.xml",
+   "rss[光明日报]: HTTPError: 404 Client Error: Not Found for url: https://news.gmw.cn/rss.xml"
+  ]
+ },
+ "files": {
+  "html": "issues/2026-12-28.html",
+  "md": "md/2026-12-28.md",
+  "issue": "data/2026-12-28/issue.json",
+  "raw": "data/2026-12-28/raw.json",
+  "meta": "data/2026-12-28/meta.json"
+ },
+ "sizes": {
+  "html_bytes": 89795,
+  "md_bytes": 27131
+ },
+ "history": []
+}
