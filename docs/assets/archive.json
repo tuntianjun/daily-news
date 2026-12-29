@@ -2,10 +2,11 @@
  "schema": 1,
  "site": "每日要闻",
  "title": "每日要闻 · 往期归档",
- "generated_at": "2026-12-28 11:33",
- "latest": "2026-12-28",
- "count": 5,
+ "generated_at": "2026-12-29 13:45",
+ "latest": "2026-12-29",
+ "count": 6,
  "dates": [
+  "2026-12-29",
   "2026-12-28",
   "2026-12-27",
   "2026-12-26",
@@ -13,6 +14,243 @@
   "2026-12-24"
  ],
  "issues": [
+  {
+   "date": "2026-12-29",
+   "date_long": "2026 年 12 月 29 日 · 星期二",
+   "weekday": "星期二",
+   "issue_no": "第 006 期",
+   "month": "2026-12",
+   "year": "2026",
+   "url": "issues/2026-12-29.html",
+   "md": "md/2026-12-29.md",
+   "issue_json": "data/2026-12-29/issue.json",
+   "raw_json": "data/2026-12-29/raw.json",
+   "meta_json": "data/2026-12-29/meta.json",
+   "revision": 1,
+   "generated_at": "2026-12-29 13:45",
+   "archived_at": "2026-12-29 13:45",
+   "stats": {
+    "cards": 5,
+    "briefs": 7,
+    "obs": 3,
+    "pbc": 0,
+    "terms": 20,
+    "hot": 10,
+    "trending": 9,
+    "sources": 6,
+    "sections": 6
+   },
+   "sections": [
+    {
+     "key": "pol",
+     "name": "政治",
+     "leads": [
+      "澜湄合作第五次领导人会议举行，通过《桂林宣言》"
+     ],
+     "items": [
+      {
+       "kind": "周边外交 · 澜湄合作",
+       "type": "card",
+       "title": "澜湄合作第五次领导人会议举行，通过《桂林宣言》"
+      },
+      {
+       "kind": "立法日程",
+       "type": "brief",
+       "title": "人大常委会第二十六次会议举行，审议国有资产法草案等"
+      },
+      {
+       "kind": "政法动态",
+       "type": "brief",
+       "title": "陈文清：持续推进深化扫黑除恶专项斗争"
+      }
+     ]
+    },
+    {
+     "key": "eco",
+     "name": "经济",
+     "leads": [
+      "2027 年关税调整方案发布：936 项商品实施进口暂定税率"
+     ],
+     "items": [
+      {
+       "kind": "关税政策 · 年度调整",
+       "type": "card",
+       "title": "2027 年关税调整方案发布：936 项商品实施进口暂定税率"
+      },
+      {
+       "kind": "产业观察",
+       "type": "brief",
+       "title": "零跑宣布 2026 年全球销量突破 100 万辆"
+      }
+     ]
+    },
+    {
+     "key": "aidev",
+     "name": "AI·开发",
+     "leads": [
+      "Codex 上线 iPhone：在手机上开发并预览 iOS 应用"
+     ],
+     "items": [
+      {
+       "kind": "开发工具 · 移动端",
+       "type": "card",
+       "title": "Codex 上线 iPhone：在手机上开发并预览 iOS 应用"
+      },
+      {
+       "kind": "观察 · Agent 编排",
+       "type": "obs",
+       "title": "MiniMax 公开 Bunny 架构：一条主对话并行 20 项任务"
+      },
+      {
+       "kind": "观察 · 模型路由",
+       "type": "obs",
+       "title": "JiuwenRouter 在两项模型路由评测中登顶"
+      },
+      {
+       "kind": "观察 · 社区热度",
+       "type": "hn",
+       "title": "Hacker News 今日：质疑 Anthropic 封禁研究者账号居首"
+      }
+     ]
+    },
+    {
+     "key": "hum",
+     "name": "人文社科",
+     "leads": [
+      "人民日报评李乃文“批演员不如 AI”：是专业态度问题"
+     ],
+     "items": [
+      {
+       "kind": "文化评论 · 表演行业",
+       "type": "card",
+       "title": "人民日报评李乃文“批演员不如 AI”：是专业态度问题"
+      },
+      {
+       "kind": "文娱法治",
+       "type": "brief",
+       "title": "演员袁某某偷税致新剧无法上映，二审判赔 2489 万余元"
+      }
+     ]
+    },
+    {
+     "key": "sci",
+     "name": "科技",
+     "leads": [
+      "谷歌给 Gemini 数学能力上锁：三条红线防其用于破译密码"
+     ],
+     "items": [
+      {
+       "kind": "AI 安全 · 密码学",
+       "type": "card",
+       "title": "谷歌给 Gemini 数学能力上锁：三条红线防其用于破译密码"
+      },
+      {
+       "kind": "网络安全",
+       "type": "brief",
+       "title": "360 起底 AI“打金”攻击：50 余家支付机构银企直连遭攻击"
+      },
+      {
+       "kind": "算力观察",
+       "type": "brief",
+       "title": "DeepSeek 刘胜与：华为卡算子已优化到 95%+ MFU"
+      },
+      {
+       "kind": "具身智能",
+       "type": "brief",
+       "title": "RoboScience 发布 Dodopod 咚咚包，开放机器人技能创作"
+      }
+     ]
+    }
+   ],
+   "hot": [
+    "步履所至 牵挂绵长",
+    "普京向芬兰总统致歉",
+    "AI再这么发展过2天就到2027了",
+    "一组数据感知中国经济发展活力",
+    "人民日报评李乃文批一些演员不如AI",
+    "演员袁某某偷税致新剧无法上映",
+    "“夏虫不可语冰”让日本网民震惊瘫坐",
+    "美国为何没对古巴领导人下手",
+    "男子厕所剁雪被邻居误以为分尸",
+    "年销17亿 李斌妻子盯上中产衣柜"
+   ],
+   "trending": [
+    {
+     "repo": "0x0funky/agent-sprite-forge",
+     "delta": "+1,492",
+     "total": "11,341",
+     "lang": "Python"
+    },
+    {
+     "repo": "Thysrael/Horizon",
+     "delta": "+1,853",
+     "total": "22,934",
+     "lang": "Python"
+    },
+    {
+     "repo": "thisnick/agent-wechat",
+     "delta": "+841",
+     "total": "4,136",
+     "lang": "Rust"
+    },
+    {
+     "repo": "BitterSecurity/Decepticon",
+     "delta": "+1,546",
+     "total": "28,686",
+     "lang": "Python"
+    },
+    {
+     "repo": "NVIDIA/warp",
+     "delta": "+680",
+     "total": "8,807",
+     "lang": "Python"
+    },
+    {
+     "repo": "lusor-ai/lusor",
+     "delta": "+920",
+     "total": "2,784",
+     "lang": "TypeScript"
+    },
+    {
+     "repo": "google/or-tools",
+     "delta": "+605",
+     "total": "16,675",
+     "lang": "C++"
+    },
+    {
+     "repo": "yushui2022/Moltskin-Browser",
+     "delta": "+532",
+     "total": "1,839",
+     "lang": "Python"
+    },
+    {
+     "repo": "Panniantong/Agent-Reach",
+     "delta": "+2,232",
+     "total": "129,028",
+     "lang": "Python"
+    }
+   ],
+   "raw": {
+    "fetched_at": "2026-12-29T13:45:45",
+    "hot": 10,
+    "trending": 9,
+    "trending_mode": "trending",
+    "trending_note": "",
+    "hn": 6,
+    "gov": 10,
+    "mof": 10,
+    "rss": 8,
+    "rss_feeds": [
+     "量子位"
+    ],
+    "errors": [
+     "rss[机器之心]: ParseError: not well-formed (invalid token): line 7, column 82",
+     "rss[科技日报]: HTTPError: 404 Client Error: Not Found for url: https://www.stdaily.com/web/rss.xml",
+     "rss[光明日报]: HTTPError: 404 Client Error: Not Found for url: https://news.gmw.cn/rss.xml"
+    ]
+   },
+   "history": []
+  },
   {
    "date": "2026-12-28",
    "date_long": "2026 年 12 月 28 日 · 星期一",
