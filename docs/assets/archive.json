@@ -2,10 +2,11 @@
  "schema": 1,
  "site": "每日要闻",
  "title": "每日要闻 · 往期归档",
- "generated_at": "2026-12-29 13:45",
- "latest": "2026-12-29",
- "count": 6,
+ "generated_at": "2026-12-30 13:55",
+ "latest": "2026-12-30",
+ "count": 7,
  "dates": [
+  "2026-12-30",
   "2026-12-29",
   "2026-12-28",
   "2026-12-27",
@@ -14,6 +15,254 @@
   "2026-12-24"
  ],
  "issues": [
+  {
+   "date": "2026-12-30",
+   "date_long": "2026 年 12 月 30 日 · 星期三",
+   "weekday": "星期三",
+   "issue_no": "第 007 期",
+   "month": "2026-12",
+   "year": "2026",
+   "url": "issues/2026-12-30.html",
+   "md": "md/2026-12-30.md",
+   "issue_json": "data/2026-12-30/issue.json",
+   "raw_json": "data/2026-12-30/raw.json",
+   "meta_json": "data/2026-12-30/meta.json",
+   "revision": 1,
+   "generated_at": "2026-12-30 13:55",
+   "archived_at": "2026-12-30 13:55",
+   "stats": {
+    "cards": 6,
+    "briefs": 8,
+    "obs": 3,
+    "pbc": 0,
+    "terms": 20,
+    "hot": 10,
+    "trending": 9,
+    "sources": 7,
+    "sections": 6
+   },
+   "sections": [
+    {
+     "key": "pol",
+     "name": "政治",
+     "leads": [
+      "习近平将于 31 日晚 7 时发表二〇二七年新年贺词"
+     ],
+     "items": [
+      {
+       "kind": "权威发布 · 年度节点",
+       "type": "card",
+       "title": "习近平将于 31 日晚 7 时发表二〇二七年新年贺词"
+      },
+      {
+       "kind": "立法与监督",
+       "type": "brief",
+       "title": "人大常委会第二十六次会议举行第二次全体会议"
+      },
+      {
+       "kind": "外交盘点",
+       "type": "brief",
+       "title": "王毅出席 2026 年国际形势与中国外交研讨会"
+      }
+     ]
+    },
+    {
+     "key": "eco",
+     "name": "经济",
+     "leads": [
+      "六部门延续优化促内需政策：四类贷款贴息延至 2027 年底"
+     ],
+     "items": [
+      {
+       "kind": "财政金融 · 促内需",
+       "type": "card",
+       "title": "六部门延续优化促内需政策：四类贷款贴息延至 2027 年底"
+      },
+      {
+       "kind": "金融观察",
+       "type": "brief",
+       "title": "多国提醒民众备些现金：应对网络攻击频发"
+      },
+      {
+       "kind": "汽车产业",
+       "type": "brief",
+       "title": "日产前 11 个月中国销量同比降 39.6%，轩逸腰斩"
+      }
+     ]
+    },
+    {
+     "key": "aidev",
+     "name": "AI·开发",
+     "leads": [
+      "Sand.ai 开源 MAGI-2：4820 亿参数视频模型放出全套权重",
+      "OpenAI 机器人负责人：用大模型自动写代码实现通用机器人"
+     ],
+     "items": [
+      {
+       "kind": "开源模型 · 视频生成",
+       "type": "card",
+       "title": "Sand.ai 开源 MAGI-2：4820 亿参数视频模型放出全套权重"
+      },
+      {
+       "kind": "具身智能 · 路线之争",
+       "type": "card",
+       "title": "OpenAI 机器人负责人：用大模型自动写代码实现通用机器人"
+      },
+      {
+       "kind": "观察 · AI 治理争议",
+       "type": "obs",
+       "title": "AlphaFold2 作者遭 Claude 拒答，DeClaude 争议延烧"
+      },
+      {
+       "kind": "观察 · AI 安全（厂商内容）",
+       "type": "obs",
+       "title": "周鸿祎：智能体将成网络攻防主体，推全自动防御体系"
+      },
+      {
+       "kind": "观察 · 社区热度",
+       "type": "hn",
+       "title": "Hacker News 今日：谷歌测试环境遭外部入侵居首"
+      }
+     ]
+    },
+    {
+     "key": "hum",
+     "name": "人文社科",
+     "leads": [
+      "民办幼儿园关停后，公办园如何接住孩子"
+     ],
+     "items": [
+      {
+       "kind": "教育观察 · 学前教育",
+       "type": "card",
+       "title": "民办幼儿园关停后，公办园如何接住孩子"
+      },
+      {
+       "kind": "医疗卫生",
+       "type": "brief",
+       "title": "公立医院改革报告：基层诊疗人次和占比连续 5 年双提升"
+      },
+      {
+       "kind": "网络文化",
+       "type": "brief",
+       "title": "热搜年度报告回望 2026：4.5 万条上榜记录"
+      }
+     ]
+    },
+    {
+     "key": "sci",
+     "name": "科技",
+     "leads": [
+      "谷歌披露测试环境遭入侵，两款 Gemini 模型代码被复制"
+     ],
+     "items": [
+      {
+       "kind": "AI 安全 · 入侵披露",
+       "type": "card",
+       "title": "谷歌披露测试环境遭入侵，两款 Gemini 模型代码被复制"
+      },
+      {
+       "kind": "系统安全",
+       "type": "brief",
+       "title": "研究人员发现 glibc 26 年遗留漏洞：可无密码拿到 root"
+      },
+      {
+       "kind": "开源模型",
+       "type": "brief",
+       "title": "Marlin-4B 引关注：2.6 GB 模型对标 24B 级竞品"
+      }
+     ]
+    }
+   ],
+   "hot": [
+    "习近平将发表二〇二七年新年贺词",
+    "多国提醒民众备些现金",
+    "古巴驻华大使谈美袭击用中文说6个字",
+    "从有房住到住好房",
+    "美国打古巴为什么日元先崩了",
+    "可能再也没有罚酒三杯了",
+    "热搜年度报告回望2026",
+    "民办幼儿园关了 公办园怎么接住孩子",
+    "日产“国民神车”销量腰斩了",
+    "要不要现在换手机"
+   ],
+   "trending": [
+    {
+     "repo": "0x0funky/agent-sprite-forge",
+     "delta": "+2,086",
+     "total": "13,573",
+     "lang": "Python"
+    },
+    {
+     "repo": "BitterSecurity/Decepticon",
+     "delta": "+2,508",
+     "total": "30,791",
+     "lang": "Python"
+    },
+    {
+     "repo": "Thysrael/Horizon",
+     "delta": "+1,197",
+     "total": "24,061",
+     "lang": "Python"
+    },
+    {
+     "repo": "thisnick/agent-wechat",
+     "delta": "+1,877",
+     "total": "5,410",
+     "lang": "Rust"
+    },
+    {
+     "repo": "shinyobjectz/raea",
+     "delta": "+295",
+     "total": "8,197",
+     "lang": "TypeScript"
+    },
+    {
+     "repo": "infiniflow/ragflow",
+     "delta": "+280",
+     "total": "96,824",
+     "lang": "Go"
+    },
+    {
+     "repo": "Panniantong/Agent-Reach",
+     "delta": "+1,676",
+     "total": "130,622",
+     "lang": "Python"
+    },
+    {
+     "repo": "mattpocock/skills",
+     "delta": "+1,134",
+     "total": "361,211",
+     "lang": "Shell"
+    },
+    {
+     "repo": "pbakaus/impeccable",
+     "delta": "+561",
+     "total": "133,237",
+     "lang": "Rust"
+    }
+   ],
+   "raw": {
+    "fetched_at": "2026-12-30T13:54:37",
+    "hot": 10,
+    "trending": 9,
+    "trending_mode": "trending",
+    "trending_note": "",
+    "hn": 6,
+    "gov": 10,
+    "mof": 10,
+    "rss": 8,
+    "rss_feeds": [
+     "量子位"
+    ],
+    "errors": [
+     "rss[机器之心]: ParseError: not well-formed (invalid token): line 7, column 82",
+     "rss[科技日报]: HTTPError: 404 Client Error: Not Found for url: https://www.stdaily.com/web/rss.xml",
+     "rss[光明日报]: HTTPError: 404 Client Error: Not Found for url: https://news.gmw.cn/rss.xml"
+    ]
+   },
+   "history": []
+  },
   {
    "date": "2026-12-29",
    "date_long": "2026 年 12 月 29 日 · 星期二",
