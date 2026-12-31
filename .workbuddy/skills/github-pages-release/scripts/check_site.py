@@ -106,6 +106,54 @@ def check_html_structure(site, rel, expect_sections=6, hot=10, trend=9):
         f"板块={sections} 目录={toc} 热搜={hot_rows} Trending={tr} 术语={terms} 释义={gitem} 弹窗={'id=\"term-pop\"' in h}")
 
 
+def check_visit_counter(site, project):
+    """左侧目录末项：累计访问次数统计（每期页面目录最后一项，含计数节点与前端资源）。"""
+    pages = ["index.html"]
+    issues_dir = os.path.join(site, "issues")
+    if os.path.isdir(issues_dir):
+        pages += [f"issues/{f}" for f in sorted(os.listdir(issues_dir)) if f.endswith(".html")]
+    problems, checked = [], 0
+    for rel in pages:
+        p = os.path.join(site, rel)
+        if not os.path.isfile(p):
+            problems.append(f"{rel} 缺失")
+            continue
+        h = read(p)
+        m = re.search(r'<nav aria-label="页面目录"><ol class="toc">(.*?)</ol></nav>', h, re.S)
+        if not m:
+            problems.append(f"{rel} 无目录")
+            continue
+        lis = re.findall(r"<li\b[^>]*>", m.group(1))
+        if not lis or 'class="toc-visit"' not in lis[-1]:
+            problems.append(f"{rel} 统计项不在目录末项")
+            continue
+        if h.count("data-visit-count") != 1:
+            problems.append(f"{rel} 统计节点数≠1")
+            continue
+        if not re.search(r'data-visit-count[^>]*data-visit-ns="[^"]+"[^>]*data-visit-key="[^"]+"', h):
+            problems.append(f"{rel} 统计节点缺 ns/key")
+            continue
+        checked += 1
+    js = os.path.join(site, "assets/site.js")
+    css = os.path.join(site, "assets/site.css")
+    js_t = read(js) if os.path.isfile(js) else ""
+    css_t = read(css) if os.path.isfile(css) else ""
+    if not ("abacus.jasoncameron.dev" in js_t and "/hit/" in js_t and "data-visit-count" in js_t):
+        problems.append("site.js 计数逻辑缺失")
+    if ".toc-visit" not in css_t:
+        problems.append("site.css 统计样式缺失")
+    for fn in ("site.js", "site.css"):
+        a = os.path.join(project, "site_src", fn)
+        b = os.path.join(site, "assets", fn)
+        if os.path.isfile(a) and os.path.isfile(b):
+            with open(a, "rb") as fa, open(b, "rb") as fb:
+                if fa.read() != fb.read():
+                    problems.append(f"{fn} 源码与产物不一致")
+    ok = not problems
+    add(ok, "累计访问统计（目录末项）",
+        "全部页面目录末项含统计节点，计数逻辑与样式齐全" if ok else "；".join(problems[:5]))
+
+
 def check_forbidden(site, project):
     targets = []
     for root, names in ((site, None), (os.path.join(project, "site_src"), None)):
@@ -244,6 +292,7 @@ def main():
         check_links(site, rel)
     for rel in ["index.html"] + [x for x in rels if x.startswith("issues/")]:
         check_html_structure(site, rel)
+    check_visit_counter(site, project)
     check_workflow(project)
     check_syntax(project)
     if a.require_git:

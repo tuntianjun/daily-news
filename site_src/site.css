@@ -162,3 +162,22 @@ body.arch .a-main a.a-btn-primary:hover{background:var(--teal-2);border-color:va
   body.arch .a-main a,body.arch .a-main a.a-btn{color:inherit;border-bottom:0}
   .arch-more summary{color:var(--ink)}
 }
+
+/* ---------------- 左侧目录 · 累计访问次数（固定为目录最后一项） ----------------
+   由 build_site.py 注入 li.toc-visit（无 data-cat，不参与筛选与目录高亮），
+   行内排版与 .toc a 完全一致，仅去掉链接交互；数值由 site.js 写入 [data-visit-count]。 */
+.toc li.toc-visit{border-top:1px dashed var(--line-2)}
+.toc .toc-visit-in{display:flex;align-items:baseline;gap:8px;padding:7px 2px 7px 10px;border-left:2px solid transparent;color:var(--muted);font-size:12.8px;line-height:1.45;cursor:default}
+.toc .toc-visit-in .t-num{font-family:Georgia,serif;font-size:11px;color:var(--gold);min-width:18px}
+.toc .toc-visit-in .t-name{flex:1;letter-spacing:.04em}
+.toc .toc-visit-in .t-cnt{font-size:10.5px;color:var(--muted);font-family:Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.toc .toc-visit-in .t-cnt b{font-weight:400}
+@media (max-width:1320px){
+  .toc li.toc-visit{border-top:0;width:auto}
+  .toc .toc-visit-in{padding:5px 9px;border-left:0;border-bottom:2px solid transparent}
+}
+@media (max-width:720px){
+  .toc .toc-visit-in{font-size:12px;padding:6px 8px;gap:5px}
+  .toc .toc-visit-in .t-num{min-width:14px;font-size:10px}
+  .toc .toc-visit-in .t-cnt{font-size:10px}
+}

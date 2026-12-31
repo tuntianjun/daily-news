@@ -4,7 +4,7 @@
 读取 content/issue_<date>.json（不存在时读取 docs/data/<date>/issue.json 快照）与
 data/raw_<date>.json（不存在时读取 docs/data/<date>/raw.json 快照），为每个日期生成：
 
-  docs/issues/<date>.html    完整的一期页面（沿用原版式，顶部加站点导航与日期切换）
+  docs/issues/<date>.html    完整的一期页面（沿用原版式，顶部加站点导航与日期切换，左侧目录末项为累计访问次数）
   docs/index.html            最新一期（根路径版本，内容与 issues/<最新>.html 一致）
   docs/archive.html          往期归档：按月份 / 具体日期 / 关键词筛选，支持排序
   docs/md/<date>.md          该期 Markdown 全文
@@ -36,6 +36,20 @@ E = html.escape
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 WEEKDAYS = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
 SEC_ORDER = [("pol", "政治"), ("eco", "经济"), ("aidev", "AI·开发"), ("hum", "人文社科"), ("sci", "科技")]
+
+# 左侧目录末项：累计访问次数（固定为目录最后一项，不参与筛选/高亮/导航）
+# 数值由 site_src/site.js 向 Abacus 计数服务（GET /hit/<ns>/<key>）写入；更换服务请同步改 site.js。
+VISIT_NS = "tuntianjun"
+VISIT_KEY = "daily-news"
+TOC_VISIT_LI = (
+    '<li class="toc-visit">'
+    '<span class="toc-visit-in" title="本站累计访问次数（每次页面浏览计 1 次）">'
+    '<span class="t-num" aria-hidden="true">∞</span>'
+    '<span class="t-name">累计访问</span>'
+    f'<span class="t-cnt"><b data-visit-count data-visit-ns="{VISIT_NS}" '
+    f'data-visit-key="{VISIT_KEY}">—</b> 次</span>'
+    '</span></li>'
+)
 
 
 # ---------------------------------------------------------------------
@@ -209,6 +223,10 @@ def inject_chrome(html_text, prefix, date, opts, has_raw, is_index=False):
     if "<body>" not in html_text:
         raise ValueError("模板缺少 <body>")
     html_text = html_text.replace("<body>", "<body>\n" + _sbar_html(prefix, date, opts, has_raw, is_index), 1)
+    # 目录末项：累计访问次数（插在 <ol class="toc"> 的最后一个 </li> 之后、</ol> 之前）
+    if "</ol></nav>" not in html_text:
+        raise ValueError("模板缺少目录结束标记 </ol></nav>")
+    html_text = html_text.replace("</ol></nav>", TOC_VISIT_LI + "</ol></nav>", 1)
     return html_text
 
 

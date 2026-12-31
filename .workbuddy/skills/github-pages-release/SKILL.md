@@ -77,6 +77,7 @@ cd "$DEST"
 - 每期输出 `issues/<date>.html`、`md/<date>.md`、`data/<date>/{issue,raw,meta}.json`；
   `archive.html` 列全部期数并支持月份/日期/关键词筛选与排序；`assets/archive.json` 为机器可读索引。
 - 历史保护：日期目录隔离；同日修订把旧快照复制到 `data/<date>/history/revNN-<hash8>/`，`meta.json.revision` 递增。
+- 累计访问统计：每期页面（`index.html` 与 `issues/<date>.html`）左侧目录最后一项固定为 `li.toc-visit`（无 `data-cat`，不参与筛选、高亮与导航）；`build_site.py` 注入节点（`VISIT_NS` / `VISIT_KEY`），`site_src/site.js` 向 Abacus 计数接口 `GET https://abacus.jasoncameron.dev/hit/<ns>/<key>` 取数并格式化写入 `[data-visit-count]`，`site_src/site.css` 提供与 `.toc a` 一致的样式与响应式规则。本地预览（`file://`、`localhost`、`127.0.0.1`）只读不计数；接口失败时回退 `localStorage` 缓存或只读累计值，仍失败显示 `—`。
 - 幂等：同一份输入重复构建，`index.html`、`issues/<date>.html` 字节应完全一致（生成时间等取自 `meta.json.archived_at`，不取当前时钟）。
 
 ## 5. 验收（发布检查）
@@ -97,6 +98,7 @@ cd "$DEST"
 7. 工作流（若存在）：YAML 可解析，包含 `checkout`、`setup-python`、`build_site.py --out`、`upload-pages-artifact`、`deploy-pages`，且 `permissions` 含 `pages: write` / `id-token: write`。
 8. Git（`--require-git`）：在仓库内、当前分支为 `main`/`master`、工作区干净（构建不得产生未提交差异）。
 9. 语法：`python -m py_compile` 全部 `.py`；`node --check` 全部 `.js`（有 Node 时）。
+10. 累计访问统计：`index.html` 与全部 `issues/*.html` 的左侧目录 `<ol class="toc">` 最后一项必须是 `li.toc-visit`，每页 `data-visit-count` 节点恰好 1 个且带 `data-visit-ns` / `data-visit-key`；`assets/site.js` 含计数逻辑（`abacus.jasoncameron.dev`、`/hit/`）、`assets/site.css` 含 `.toc-visit` 样式，且与 `site_src/` 源码逐字节一致。
 
 手动补充（有浏览器/Node 时）：
 - `python -m http.server 8000 --directory docs` 后以 `http://127.0.0.1:8000/` 预览，不要只看 `file://`。
@@ -143,7 +145,8 @@ GitHub 仓库 **Settings → Pages → Build and deployment** 二选一（互斥
 - **路径含中文**：Windows Git Bash 下输出重定向/zip/Chrome 截图可能受中文路径影响，必要时用 ASCII 临时目录做探测；提交信息中的中文在日志里可能以八进制转义显示，属正常。
 - **不提交密钥**：`.env`、token、`ghp_*` 不入库；远程认证用本机 credential helper 或 `gh auth login`，不要把凭据写进 URL。
 - **归档只追加**：新增日期、修订同日内容不要删除旧日期目录；同日修订必须走 `history/revNN-<hash>` 迁移。
-- **生成物与源分离**：`docs/` 是生成产物，改内容请改 `content/`、`data/`、`site_src/` 或脚本再重建，不手改 `docs/`。
+- **生成物与源分离**：`docs/` 是生成产物，改内容请改 `content/`、`data/`、`site_src/` 或脚本再重建，不手改 `docs/`。累计访问统计节点由 `build_site.py` 注入、数值由前端脚本写入，不写进 `docs/` 的静态数字里，也不参与历史归档快照。
+- **外链计数**：累计访问次数依赖第三方 Abacus 计数服务（仅 `assets/site.js` 一处 GET 请求，无 Cookie、无密钥）；更换服务或计数键名只改 `build_site.py` 的 `VISIT_NS` / `VISIT_KEY` 与 `site_src/site.js` 的 `api` 常量并重跑构建。
 - **定时/自动流程**：`run_daily_update.py` 负责抓取→写稿→出刊，不负责 git 推送；每日发布按 `run_daily_update.py --date <date>` → `build_site.py` → `check_site.py` → `git add/commit/push` 顺序执行。
 - **权限**：Actions 部署需要仓库 Pages 权限（`pages: write`、`id-token: write`）与 `github-pages` 环境；第一次部署可能需在仓库确认环境。
 
