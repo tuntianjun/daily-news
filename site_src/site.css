@@ -163,21 +163,62 @@ body.arch .a-main a.a-btn-primary:hover{background:var(--teal-2);border-color:va
   .arch-more summary{color:var(--ink)}
 }
 
-/* ---------------- 左侧目录 · 累计访问次数（固定为目录最后一项） ----------------
-   由 build_site.py 注入 li.toc-visit（无 data-cat，不参与筛选与目录高亮），
-   行内排版与 .toc a 完全一致，仅去掉链接交互；数值由 site.js 写入 [data-visit-count]。 */
-.toc li.toc-visit{border-top:1px dashed var(--line-2)}
-.toc .toc-visit-in{display:flex;align-items:baseline;gap:8px;padding:7px 2px 7px 10px;border-left:2px solid transparent;color:var(--muted);font-size:12.8px;line-height:1.45;cursor:default}
-.toc .toc-visit-in .t-num{font-family:Georgia,serif;font-size:11px;color:var(--gold);min-width:18px}
-.toc .toc-visit-in .t-name{flex:1;letter-spacing:.04em}
-.toc .toc-visit-in .t-cnt{font-size:10.5px;color:var(--muted);font-family:Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.toc .toc-visit-in .t-cnt b{font-weight:400}
+/* ---------------- 目录模块下方 · 访问统计（独立小板块 + 明细弹层） ----------------
+   由 build_site.py 注入：<section class="visit-box"> 紧跟在目录列表 </nav> 之后、
+   仍在 <aside class="toc-col"> 内，不进入 <ol class="toc"> 列表；弹层 .visit-pop 置于 </body> 前。
+   计数与明细均由 site.js 从同一份访问日志计算，[data-visit-count] 只显示累计条数。 */
+.visit-box{background:var(--card);border:1px solid var(--line);box-shadow:0 6px 16px rgba(22,33,43,.05)}
+.visit-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 12px 9px;background:none;border:0;color:var(--ink-2);font:inherit;text-align:left;cursor:pointer}
+.visit-toggle:hover .v-n{color:var(--red)}
+.visit-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.v-left{display:flex;flex-direction:column;gap:1px;min-width:0}
+.v-k{font-size:11px;letter-spacing:.14em;color:var(--red-2);font-weight:700;line-height:1.5;display:flex;align-items:center;gap:6px}
+.v-k::before{content:"";width:6px;height:6px;background:var(--red);display:inline-block}
+.v-line{display:flex;align-items:baseline;gap:4px}
+.v-n{font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums;transition:color .15s}
+.v-u{font-size:11px;color:var(--muted)}
+.v-more{font-size:10.5px;color:var(--muted);white-space:nowrap;border-bottom:1px solid var(--line);padding-bottom:1px}
+.visit-toggle:hover .v-more{color:var(--red);border-bottom-color:var(--red)}
+
+.visit-pop{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.visit-pop[hidden]{display:none}
+.vp-backdrop{position:absolute;inset:0;background:rgba(22,33,43,.46);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.vp-box{position:relative;width:min(680px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);box-shadow:0 22px 60px rgba(22,33,43,.30);padding:18px 20px 14px;animation:vpIn .18s ease-out}
+.vp-close{position:absolute;top:8px;right:8px;width:32px;height:32px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);font:700 20px/1 Georgia,serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.vp-close:hover{border-color:var(--ink);color:var(--red)}
+.vp-close:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.vp-kicker{font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:700;line-height:1.6}
+.vp-title{margin:2px 0 6px;font-size:19px;line-height:1.4;letter-spacing:.03em;padding-right:34px;color:var(--ink)}
+.vp-sub{margin:0;font-size:12.8px;line-height:1.75;color:var(--ink-2)}
+.vp-sub b{color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
+.vp-status{margin:8px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted);min-height:18px}
+.vp-table-wrap{margin-top:6px;border:1px solid var(--line);background:#fffefb;overflow-x:auto}
+.vp-table-wrap[hidden]{display:none}
+.vp-table{border-collapse:collapse;width:100%;font-size:12.5px;line-height:1.65}
+.vp-table th{background:var(--paper-2);text-align:left;font-weight:700;color:var(--ink);padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap;letter-spacing:.02em;font-size:11.8px}
+.vp-table td{padding:6px 9px;border-bottom:1px solid var(--line-2);vertical-align:top;color:var(--ink-2)}
+.vp-table tr:last-child td{border-bottom:0}
+.vp-table .vp-num{font-family:Georgia,serif;color:var(--muted);white-space:nowrap;width:1%}
+.vp-table .vp-ip{font-family:Consolas,"Courier New",monospace;font-size:12px;color:var(--ink);word-break:break-all;min-width:120px}
+.vp-table .vp-time{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.vp-table .vp-page{white-space:nowrap;color:var(--muted)}
+.vp-empty{margin:14px 0 4px;padding:14px 10px;border:1px dashed var(--line);text-align:center;color:var(--muted);font-size:12.5px}
+.vp-empty[hidden]{display:none}
+.vp-foot{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line-2);font-size:11.5px;line-height:1.7;color:var(--muted)}
+@keyframes vpIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.vp-box{animation:none}}
 @media (max-width:1320px){
-  .toc li.toc-visit{border-top:0;width:auto}
-  .toc .toc-visit-in{padding:5px 9px;border-left:0;border-bottom:2px solid transparent}
+  .visit-box{grid-column:1/-1}
 }
 @media (max-width:720px){
-  .toc .toc-visit-in{font-size:12px;padding:6px 8px;gap:5px}
-  .toc .toc-visit-in .t-num{min-width:14px;font-size:10px}
-  .toc .toc-visit-in .t-cnt{font-size:10px}
+  .visit-toggle{padding:9px 10px 8px}
+  .v-n{font-size:17px}
+  .vp-box{padding:15px 13px 11px}
+  .vp-title{font-size:17px}
+  .vp-table{font-size:11.5px}
+  .vp-table th,.vp-table td{padding:6px 7px}
+  .vp-table .vp-ip{font-size:11px;min-width:96px}
+}
+@media (max-width:560px){
+  .vp-table th:nth-child(4),.vp-table td:nth-child(4){display:none}
 }

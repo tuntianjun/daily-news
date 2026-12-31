@@ -106,8 +106,8 @@ def check_html_structure(site, rel, expect_sections=6, hot=10, trend=9):
         f"板块={sections} 目录={toc} 热搜={hot_rows} Trending={tr} 术语={terms} 释义={gitem} 弹窗={'id=\"term-pop\"' in h}")
 
 
-def check_visit_counter(site, project):
-    """左侧目录末项：累计访问次数统计（每期页面目录最后一项，含计数节点与前端资源）。"""
+def check_visit_panel(site, project):
+    """目录模块下方独立访问统计板块 + 访问明细弹层（不在目录列表内，计数与明细同源）。"""
     pages = ["index.html"]
     issues_dir = os.path.join(site, "issues")
     if os.path.isdir(issues_dir):
@@ -119,29 +119,44 @@ def check_visit_counter(site, project):
             problems.append(f"{rel} 缺失")
             continue
         h = read(p)
-        m = re.search(r'<nav aria-label="页面目录"><ol class="toc">(.*?)</ol></nav>', h, re.S)
+        m = re.search(
+            r'<nav aria-label="页面目录"><ol class="toc">(.*?)</ol></nav>\s*'
+            r'(<section class="visit-box".*?</section>)\s*</aside>', h, re.S)
         if not m:
-            problems.append(f"{rel} 无目录")
+            problems.append(f"{rel} 访问统计板块未位于目录列表之后、目录模块内")
             continue
-        lis = re.findall(r"<li\b[^>]*>", m.group(1))
-        if not lis or 'class="toc-visit"' not in lis[-1]:
-            problems.append(f"{rel} 统计项不在目录末项")
+        toc_inner, box = m.group(1), m.group(2)
+        if "toc-visit" in h or "visit" in toc_inner:
+            problems.append(f"{rel} 目录列表内仍含统计节点")
             continue
-        if h.count("data-visit-count") != 1:
-            problems.append(f"{rel} 统计节点数≠1")
+        if h.count("data-visit-count") != 1 or h.count("data-visit-total") != 1:
+            problems.append(f"{rel} 统计节点数异常")
             continue
-        if not re.search(r'data-visit-count[^>]*data-visit-ns="[^"]+"[^>]*data-visit-key="[^"]+"', h):
-            problems.append(f"{rel} 统计节点缺 ns/key")
+        if not re.search(
+                r'data-visit-toggle[^>]*data-visit-store="[0-9A-Za-z_-]{20,}"[^>]*data-visit-api="https?://[^"]+"',
+                box):
+            problems.append(f"{rel} 统计板块缺 store/api 配置")
+            continue
+        if 'aria-controls="visit-pop"' not in box or "data-visit-count" not in box:
+            problems.append(f"{rel} 统计板块缺点击交互属性")
+            continue
+        if (h.count('class="visit-pop"') != 1 or 'id="visit-pop"' not in h
+                or h.count("data-visit-rows") != 1 or "data-visit-record-count" not in h
+                or "data-visit-status" not in h or "data-visit-close" not in h):
+            problems.append(f"{rel} 访问明细弹层缺失或结构异常")
             continue
         checked += 1
     js = os.path.join(site, "assets/site.js")
     css = os.path.join(site, "assets/site.css")
     js_t = read(js) if os.path.isfile(js) else ""
     css_t = read(css) if os.path.isfile(css) else ""
-    if not ("abacus.jasoncameron.dev" in js_t and "/hit/" in js_t and "data-visit-count" in js_t):
-        problems.append("site.js 计数逻辑缺失")
-    if ".toc-visit" not in css_t:
-        problems.append("site.css 统计样式缺失")
+    if not ("data-visit-toggle" in js_t and "data-visit-rows" in js_t
+            and "textdb.online" in js_t and "data-visit-count" in js_t):
+        problems.append("site.js 访问统计/明细逻辑缺失")
+    if ".visit-box" not in css_t or ".visit-pop" not in css_t:
+        problems.append("site.css 访问统计/明细样式缺失")
+    if "toc-visit" in js_t or "toc-visit" in css_t:
+        problems.append("残留目录内统计实现")
     for fn in ("site.js", "site.css"):
         a = os.path.join(project, "site_src", fn)
         b = os.path.join(site, "assets", fn)
@@ -150,8 +165,8 @@ def check_visit_counter(site, project):
                 if fa.read() != fb.read():
                     problems.append(f"{fn} 源码与产物不一致")
     ok = not problems
-    add(ok, "累计访问统计（目录末项）",
-        "全部页面目录末项含统计节点，计数逻辑与样式齐全" if ok else "；".join(problems[:5]))
+    add(ok, "访问统计（目录下方独立板块 + 明细弹层）",
+        "全部页面目录列表之后含独立统计板块，点击可展开同源访问明细" if ok else "；".join(problems[:5]))
 
 
 def check_forbidden(site, project):
@@ -292,7 +307,7 @@ def main():
         check_links(site, rel)
     for rel in ["index.html"] + [x for x in rels if x.startswith("issues/")]:
         check_html_structure(site, rel)
-    check_visit_counter(site, project)
+    check_visit_panel(site, project)
     check_workflow(project)
     check_syntax(project)
     if a.require_git:

@@ -4,7 +4,7 @@
 读取 content/issue_<date>.json（不存在时读取 docs/data/<date>/issue.json 快照）与
 data/raw_<date>.json（不存在时读取 docs/data/<date>/raw.json 快照），为每个日期生成：
 
-  docs/issues/<date>.html    完整的一期页面（沿用原版式，顶部加站点导航与日期切换，左侧目录末项为累计访问次数）
+  docs/issues/<date>.html    完整的一期页面（沿用原版式，顶部加站点导航与日期切换，目录模块下方为访问统计）
   docs/index.html            最新一期（根路径版本，内容与 issues/<最新>.html 一致）
   docs/archive.html          往期归档：按月份 / 具体日期 / 关键词筛选，支持排序
   docs/md/<date>.md          该期 Markdown 全文
@@ -37,18 +37,46 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 WEEKDAYS = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
 SEC_ORDER = [("pol", "政治"), ("eco", "经济"), ("aidev", "AI·开发"), ("hum", "人文社科"), ("sci", "科技")]
 
-# 左侧目录末项：累计访问次数（固定为目录最后一项，不参与筛选/高亮/导航）
-# 数值由 site_src/site.js 向 Abacus 计数服务（GET /hit/<ns>/<key>）写入；更换服务请同步改 site.js。
-VISIT_NS = "tuntianjun"
-VISIT_KEY = "daily-news"
-TOC_VISIT_LI = (
-    '<li class="toc-visit">'
-    '<span class="toc-visit-in" title="本站累计访问次数（每次页面浏览计 1 次）">'
-    '<span class="t-num" aria-hidden="true">∞</span>'
-    '<span class="t-name">累计访问</span>'
-    f'<span class="t-cnt"><b data-visit-count data-visit-ns="{VISIT_NS}" '
-    f'data-visit-key="{VISIT_KEY}">—</b> 次</span>'
-    '</span></li>'
+# 访问统计：目录模块（</nav> 之后、</aside> 之前）下方的独立小板块 + 页面末尾的明细弹层。
+# 累计次数与明细同源：TextDB 公共文本库中的单份 JSON 日志，每条记录含 IP 与秒级时间戳；
+# 写入与读取逻辑在 site_src/site.js，更换存储键或服务需同步改这里与 site.js 的默认常量。
+VISIT_API = "https://textdb.online"
+VISIT_STORE = "myw_visits_7K3mX9q2V4nT6zP8wR1s"  # TextDB key：6-60 位，仅字母数字 - _
+VISIT_BOX_HTML = (
+    '<section class="visit-box" id="visit-box" aria-label="访问统计">\n'
+    f'    <button type="button" class="visit-toggle" data-visit-toggle data-visit-store="{VISIT_STORE}" '
+    f'data-visit-api="{VISIT_API}" aria-controls="visit-pop" aria-expanded="false" '
+    'title="点击查看详细访问记录">\n'
+    '      <span class="v-left"><span class="v-k">累计访问</span>'
+    '<span class="v-line"><b class="v-n" data-visit-count>—</b><span class="v-u">次</span></span></span>\n'
+    '      <span class="v-more">访问明细<span aria-hidden="true"> ›</span></span>\n'
+    '    </button>\n'
+    '  </section>'
+)
+VISIT_DIALOG_HTML = (
+    '<div class="visit-pop" id="visit-pop" role="dialog" aria-modal="true" '
+    'aria-labelledby="visit-pop-title" hidden>\n'
+    '  <div class="vp-backdrop" data-visit-close></div>\n'
+    '  <div class="vp-box" role="document">\n'
+    '    <button type="button" class="vp-close" data-visit-close aria-label="关闭访问记录">×</button>\n'
+    '    <div class="vp-kicker">VISIT LOG</div>\n'
+    '    <h2 class="vp-title" id="visit-pop-title">详细访问记录</h2>\n'
+    '    <p class="vp-sub">累计访问 <b data-visit-total>—</b> 次 · 明细共 '
+    '<b data-visit-record-count>0</b> 条，与累计次数逐条对应（每次页面浏览记 1 条，'
+    '含公网 IP 与访问时间，时间按北京时间精确到秒）。</p>\n'
+    '    <p class="vp-status" data-visit-status role="status" aria-live="polite"></p>\n'
+    '    <div class="vp-table-wrap">\n'
+    '      <table class="vp-table">\n'
+    '        <thead><tr><th scope="col">#</th><th scope="col">IP 地址</th>'
+    '<th scope="col">访问时间（北京时间）</th><th scope="col">页面</th></tr></thead>\n'
+    '        <tbody data-visit-rows></tbody>\n'
+    '      </table>\n'
+    '    </div>\n'
+    '    <div class="vp-empty" data-visit-empty hidden>暂无访问记录</div>\n'
+    '    <p class="vp-foot">每次打开首页或任一期页面计 1 次，最新访问排在最前；'
+    'IP 由浏览器向公共 IP 回显服务查询后，与访问时间一并写入公开访问日志。</p>\n'
+    '  </div>\n'
+    '</div>'
 )
 
 
@@ -223,10 +251,14 @@ def inject_chrome(html_text, prefix, date, opts, has_raw, is_index=False):
     if "<body>" not in html_text:
         raise ValueError("模板缺少 <body>")
     html_text = html_text.replace("<body>", "<body>\n" + _sbar_html(prefix, date, opts, has_raw, is_index), 1)
-    # 目录末项：累计访问次数（插在 <ol class="toc"> 的最后一个 </li> 之后、</ol> 之前）
+    # 访问统计：独立小板块紧跟在目录列表（</nav>）之后，仍属于目录模块；不进入 <ol class="toc"> 列表
     if "</ol></nav>" not in html_text:
         raise ValueError("模板缺少目录结束标记 </ol></nav>")
-    html_text = html_text.replace("</ol></nav>", TOC_VISIT_LI + "</ol></nav>", 1)
+    html_text = html_text.replace("</ol></nav>", "</ol></nav>\n  " + VISIT_BOX_HTML, 1)
+    # 访问明细弹层：放在页面末尾，避免被目录栏的滚动容器裁切
+    if "</body>" not in html_text:
+        raise ValueError("模板缺少 </body>")
+    html_text = html_text.replace("</body>", VISIT_DIALOG_HTML + "\n</body>", 1)
     return html_text
 
 
