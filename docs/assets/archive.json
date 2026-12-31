@@ -2,10 +2,11 @@
  "schema": 1,
  "site": "每日要闻",
  "title": "每日要闻 · 往期归档",
- "generated_at": "2026-12-30 13:55",
- "latest": "2026-12-30",
- "count": 7,
+ "generated_at": "2026-12-31 15:00",
+ "latest": "2026-12-31",
+ "count": 8,
  "dates": [
+  "2026-12-31",
   "2026-12-30",
   "2026-12-29",
   "2026-12-28",
@@ -15,6 +16,244 @@
   "2026-12-24"
  ],
  "issues": [
+  {
+   "date": "2026-12-31",
+   "date_long": "2026 年 12 月 31 日 · 星期四",
+   "weekday": "星期四",
+   "issue_no": "第 008 期",
+   "month": "2026-12",
+   "year": "2026",
+   "url": "issues/2026-12-31.html",
+   "md": "md/2026-12-31.md",
+   "issue_json": "data/2026-12-31/issue.json",
+   "raw_json": "data/2026-12-31/raw.json",
+   "meta_json": "data/2026-12-31/meta.json",
+   "revision": 1,
+   "generated_at": "2026-12-31 15:00",
+   "archived_at": "2026-12-31 15:00",
+   "stats": {
+    "cards": 6,
+    "briefs": 8,
+    "obs": 1,
+    "pbc": 0,
+    "terms": 20,
+    "hot": 10,
+    "trending": 9,
+    "sources": 7,
+    "sections": 6
+   },
+   "sections": [
+    {
+     "key": "pol",
+     "name": "政治",
+     "leads": [
+      "中俄元首互致新年贺电：双边贸易额再创历史新高"
+     ],
+     "items": [
+      {
+       "kind": "元首外交 · 年度节点",
+       "type": "card",
+       "title": "中俄元首互致新年贺电：双边贸易额再创历史新高"
+      },
+      {
+       "kind": "国家安全立法",
+       "type": "brief",
+       "title": "《反间谍法实施条例》公布，2027 年 2 月 1 日起施行"
+      },
+      {
+       "kind": "区域战略",
+       "type": "brief",
+       "title": "国办同意《广州南沙深化粤港澳全面合作发展规划》"
+      }
+     ]
+    },
+    {
+     "key": "eco",
+     "name": "经济",
+     "leads": [
+      "2027 年“两新”政策发布：以旧换新聚焦三类，设备更新保持力度"
+     ],
+     "items": [
+      {
+       "kind": "扩内需 · “两新”政策",
+       "type": "card",
+       "title": "2027 年“两新”政策发布：以旧换新聚焦三类，设备更新保持力度"
+      },
+      {
+       "kind": "外贸关税",
+       "type": "brief",
+       "title": "对加拿大加征关税调整：2027—2028 年多类商品继续不加征"
+      }
+     ]
+    },
+    {
+     "key": "aidev",
+     "name": "AI·开发",
+     "leads": [
+      "小米发布 Xiaomi-Robotics-2：200 多项任务通过零样本泛化",
+      "摩尔线程发布“庐山”：宣称打通先进算力全链条国产化"
+     ],
+     "items": [
+      {
+       "kind": "具身基座模型 · 开箱即用",
+       "type": "card",
+       "title": "小米发布 Xiaomi-Robotics-2：200 多项任务通过零样本泛化"
+      },
+      {
+       "kind": "国产算力 · 芯片与集群",
+       "type": "card",
+       "title": "摩尔线程发布“庐山”：宣称打通先进算力全链条国产化"
+      },
+      {
+       "kind": "消费级机器人",
+       "type": "brief",
+       "title": "元点 M1 第 5000 台下线：称全球首款该规模消费级人形机器人"
+      },
+      {
+       "kind": "观察 · 社区热度",
+       "type": "hn",
+       "title": "Hacker News 今日：Ask HN 全盘访问权限争议居首"
+      }
+     ]
+    },
+    {
+     "key": "hum",
+     "name": "人文社科",
+     "leads": [
+      "县委书记爱打篮球全县每天办赛：四川通报青川摊派问题"
+     ],
+     "items": [
+      {
+       "kind": "基层治理 · 作风建设",
+       "type": "card",
+       "title": "县委书记爱打篮球全县每天办赛：四川通报青川摊派问题"
+      },
+      {
+       "kind": "国际观察 · 教科文",
+       "type": "brief",
+       "title": "美国退出联合国教科文组织今日生效，40 多年来第三次“退群”"
+      },
+      {
+       "kind": "社会观察 · 职业转型",
+       "type": "brief",
+       "title": "张水华：不希望再被叫“最快女护士”，已转型职业跑者"
+      }
+     ]
+    },
+    {
+     "key": "sci",
+     "name": "科技",
+     "leads": [
+      "Ladybird 浏览器登陆 Windows：首个原生 alpha 版发布"
+     ],
+     "items": [
+      {
+       "kind": "浏览器引擎 · 跨平台",
+       "type": "card",
+       "title": "Ladybird 浏览器登陆 Windows：首个原生 alpha 版发布"
+      },
+      {
+       "kind": "后量子密码",
+       "type": "brief",
+       "title": "NIST 更新加密算法迁移时间表：P-256、Ed25519 现已被弃用"
+      },
+      {
+       "kind": "科普",
+       "type": "brief",
+       "title": "交互式指南《How LLMs work》走红：可视化拆解下一个词预测"
+      }
+     ]
+    }
+   ],
+   "hot": [
+    "总书记的2026 一言一行的力量",
+    "跨年晚会节目单",
+    "2026年最后一天 美国又“退群”了",
+    "中国人的文化生活蒸蒸日上",
+    "姑姑20年前旧衣被侄女穿火了",
+    "2027 你有哪些愿望",
+    "男子买到一苹果掰开里面藏着“肉球”",
+    "这一年你最难忘的记忆是什么",
+    "世界正经历漫长冬季我只想和你在一起",
+    "张水华不希望再被叫最快女护士"
+   ],
+   "trending": [
+    {
+     "repo": "cursor/plugins",
+     "delta": "+2,574",
+     "total": "33,271",
+     "lang": "TypeScript"
+    },
+    {
+     "repo": "0x0funky/agent-sprite-forge",
+     "delta": "+2,326",
+     "total": "15,155",
+     "lang": "Python"
+    },
+    {
+     "repo": "mattpocock/skills",
+     "delta": "+1,689",
+     "total": "362,771",
+     "lang": "Shell"
+    },
+    {
+     "repo": "OpenBMB/VoxCPM",
+     "delta": "+495",
+     "total": "46,931",
+     "lang": "Python"
+    },
+    {
+     "repo": "pbakaus/impeccable",
+     "delta": "+1,065",
+     "total": "134,268",
+     "lang": "Rust"
+    },
+    {
+     "repo": "BitterSecurity/Decepticon",
+     "delta": "+2,052",
+     "total": "32,464",
+     "lang": "Python"
+    },
+    {
+     "repo": "infiniflow/ragflow",
+     "delta": "+635",
+     "total": "97,362",
+     "lang": "Go"
+    },
+    {
+     "repo": "thisnick/agent-wechat",
+     "delta": "+1,024",
+     "total": "5,814",
+     "lang": "HTML"
+    },
+    {
+     "repo": "coreyhaines31/marketingskills",
+     "delta": "+313",
+     "total": "70,138",
+     "lang": "JavaScript"
+    }
+   ],
+   "raw": {
+    "fetched_at": "2026-12-31T14:59:32",
+    "hot": 10,
+    "trending": 9,
+    "trending_mode": "trending",
+    "trending_note": "",
+    "hn": 6,
+    "gov": 10,
+    "mof": 10,
+    "rss": 8,
+    "rss_feeds": [
+     "量子位"
+    ],
+    "errors": [
+     "rss[机器之心]: ParseError: not well-formed (invalid token): line 7, column 82",
+     "rss[科技日报]: HTTPError: 404 Client Error: Not Found for url: https://www.stdaily.com/web/rss.xml",
+     "rss[光明日报]: HTTPError: 404 Client Error: Not Found for url: https://news.gmw.cn/rss.xml"
+    ]
+   },
+   "history": []
+  },
   {
    "date": "2026-12-30",
    "date_long": "2026 年 12 月 30 日 · 星期三",
